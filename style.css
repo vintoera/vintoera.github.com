@@ -179,6 +179,9 @@ h2 { max-width: 480px; margin-bottom: 0; font-family: var(--display-font); font-
 .detail-price { font-size: 16px; }
 .variant-picker { margin: 20px 0; }
 .variant-label { margin-bottom: 10px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.variant-sort-control { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+.variant-sort-control[hidden] { display: none; }
+.variant-sort-control select { min-width: 180px; padding: 8px 10px; border: 1px solid var(--line); color: var(--ink); background: var(--paper); font: inherit; }
 .variant-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .variant-back-button { margin-bottom: 12px; padding: 8px 0; border: 0; color: var(--accent); background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
 .variant-back-button:hover { text-decoration: underline; }

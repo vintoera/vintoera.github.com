@@ -64,6 +64,15 @@
 				<div class="variant-picker" id="model-variants" hidden>
 					<p class="variant-label">Choose your model</p>
 					<button class="variant-back-button" id="poster-size-back" type="button" hidden>← Back to poster sizes</button>
+					<label class="variant-sort-control" id="variant-sort-control" hidden>
+						<span>Sort designs</span>
+						<select id="variant-sort" aria-label="Sort designs">
+							<option value="featured">Featured</option>
+							<option value="price-low-high">Price: Low to High</option>
+							<option value="price-high-low">Price: High to Low</option>
+							<option value="name-asc">Name: A to Z</option>
+						</select>
+					</label>
 					<div class="variant-options" id="variant-options"></div>
 				</div>
 				<div class="rule"></div>
@@ -282,17 +291,17 @@
 				variantGroups: [
 					{
 						name: 'Studs',
-						image: 'Earring collection image.jpg',
+						image: 'Earrings/Studs 1.png',
 						variants: [
-							{ name: 'Studs 1', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Studs 2', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Studs 3', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Studs 4', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Studs 5', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Studs 6', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Studs 7', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Studs 8', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Studs 9', price: '₹350', image: 'Earring collection image.jpg' },
+							{ name: 'Studs 1', price: '₹65', image: 'Earrings/Studs 1.png' },
+							{ name: 'Studs 2', price: '₹55', image: 'Earrings/Studs 2.png' },
+							{ name: 'Studs 3', price: '₹40', image: 'Earrings/Studs 3.png' },
+							{ name: 'Studs 4', price: '₹35', image: 'Earrings/Studs 4.png' },
+							{ name: 'Studs 5', price: '₹35', image: 'Earrings/Studs 5.png' },
+							{ name: 'Studs 6', price: '₹65', image: 'Earrings/Studs 6.png' },
+							{ name: 'Studs 7', price: '₹20', image: 'Earrings/Studs 7.jpeg' },
+							{ name: 'Studs 8', price: '₹65', image: 'Earrings/Studs 8.jpeg' },
+							{ name: 'Studs 9', price: '₹350', image: 'Earrings/Studs 9.jpeg' },
 							{ name: 'Studs 10', price: '₹350', image: 'Earring collection image.jpg' },
 							{ name: 'Studs 11', price: '₹350', image: 'Earring collection image.jpg' },
 							{ name: 'Studs 12', price: '₹350', image: 'Earring collection image.jpg' },
@@ -307,81 +316,84 @@
 						]
 					},
 					{
-						name: 'Western',
-						image: 'Earring collection image.jpg',
+						name: 'Elegant',
+						image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.22 PM.jpeg',
 						variants: [
-							{ name: 'Western 1', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 2', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 3', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 4', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 5', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 6', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 7', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 8', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 9', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 10', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 11', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 12', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 13', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 14', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 15', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 16', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 17', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 18', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 19', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Western 20', price: '₹350', image: 'Earring collection image.jpg' }
+							{ name: 'Elegant 1', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.22 PM.jpeg' },
+							{ name: 'Elegant 2', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM (1).jpeg' },
+							{ name: 'Elegant 3', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM (2).jpeg' },
+							{ name: 'Elegant 4', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM.jpeg' },
+							{ name: 'Elegant 5', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.24 PM (1).jpeg' },
+							{ name: 'Elegant 6', price: '₹50', image: 'Earrings/Western 6 and 7.png' },
+							{ name: 'Elegant 7', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.32 PM.jpeg' },
+							{ name: 'Elegant 8', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.33 PM.jpeg' },
+							{ name: 'Elegant 9', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (1).jpeg' },
+							{ name: 'Elegant 10', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (2).jpeg' },
+							{ name: 'Elegant 11', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (3).jpeg' },
+							{ name: 'Elegant 12', price: '₹70', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM.jpeg' },
+							{ name: 'Elegant 13', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.36 PM (1).jpeg' },
+							{ name: 'Elegant 14', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.36 PM.jpeg' },
+							{ name: 'Elegant 15', price: '₹80', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM (1).jpeg' },
+							{ name: 'Elegant 16', price: '₹80', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM (2).jpeg' },
+							{ name: 'Elegant 17', price: '₹60', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM.jpeg' },
+							{ name: 'Elegant 18', price: '₹80', image: 'Earrings/photo-collage.png.png' },
+							{ name: 'Elegant 19', price: '₹40', image: 'Earrings/photo-collage.png (1).png' },
+							{ name: 'Elegant 20', price: '₹89', image: 'Earrings/Western 20.jpeg' },
+							{ name: 'Elegant 21', price: '₹99', image: 'Earrings/Western 21.jpeg' },
+							{ name: 'Elegant 22', price: '₹99', image: 'Earrings/Western 22.jpeg' },
+							{ name: 'Elegant 23', price: '₹119', image: 'Earrings/Western 23.jpeg' },
+							{ name: 'Elegant 24', price: '₹119', image: 'Earrings/Western 24.jpeg' },
+							{ name: 'Elegant 25', price: '₹150', image: 'Earrings/Elegant 30.png' }
 						]
 					},
 					{
 						name: 'Jumkhas',
-						image: 'Earring collection image.jpg',
+						image: 'Earrings/Jumkhas 1.jpeg',
 						variants: [
-							{ name: 'Jumkhas 1', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 2', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 3', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 4', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 5', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 6', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 7', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 8', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 9', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 10', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 11', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 12', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 13', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 14', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 15', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 16', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 17', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 18', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 19', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 20', price: '₹350', image: 'Earring collection image.jpg' }
+							{ name: 'Jumkhas 1', price: '₹69', image: 'Earrings/Jumkhas 1.jpeg' },
+							{ name: 'Jumkhas 2', price: '₹119', image: 'Earrings/Jumkhas 2.jpeg' },
+							{ name: 'Jumkhas 3', price: '₹119', image: 'Earrings/Jumkhas 3.jpeg' },
+							{ name: 'Jumkhas 4', price: '₹79', image: 'Earrings/Jumkhas 4.jpeg' },
+							{ name: 'Jumkhas 5', price: '₹75', image: 'Earrings/Jumkhas 5.jpeg' },
+							{ name: 'Jumkhas 6', price: '₹75', image: 'Earrings/Jumkhas 6.jpeg' },
+							{ name: 'Jumkhas 7', price: '₹69', image: 'Earrings/Jumkhas 7.jpeg' },
+							{ name: 'Jumkhas 8', price: '₹79', image: 'Earrings/Jumkhas 8.jpeg' },
+							{ name: 'Jumkhas 9', price: '₹119', image: 'Earrings/Jumkhas 9.jpeg' },
+							{ name: 'Jumkhas 10', price: '₹79', image: 'Earrings/Jumkhas 10.jpeg' },
+							{ name: 'Jumkhas 11', price: '₹59', image: 'Earrings/Jumkhas 11.jpeg' },
+							{ name: 'Jumkhas 12', price: '₹129', image: 'Earrings/Jumkhas 12.jpeg' },
+							{ name: 'Jumkhas 13', price: '₹119', image: 'Earrings/Jumkhas 13.jpeg' },
+							{ name: 'Jumkhas 14', price: '₹89', image: 'Earrings/Jumkhas 14.jpeg' },
+							{ name: 'Jumkhas 15', price: '₹119', image: 'Earrings/Jumkhas 15.jpeg' },
+							{ name: 'Jumkhas 16', price: '₹129', image: 'Earrings/Jumkhas 16.jpeg' },
+							{ name: 'Jumkhas 17', price: '₹79', image: 'Earrings/Jumkhas 17.jpeg' },
+							{ name: 'Jumkhas 18', price: '₹70', image: 'Earrings/Jumkhas 18.jpeg' },
+							{ name: 'Jumkhas 19', price: '₹69', image: 'Earring collection image.jpg' },
+							{ name: 'Jumkhas 20', price: '₹350', image: 'Earring collection image.jpg' },
+							{ name: 'Jumkhas 21', price: '₹39', image: 'Earrings/Jumkhas 21.jpeg' }
 						]
 					},
 					{
 						name: 'Korean',
-						image: 'Earring collection image.jpg',
+						image: 'Earrings/Korean 1.jpeg',
 						variants: [
-							{ name: 'Korean 1', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 2', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 3', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 4', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 5', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 6', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 7', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 8', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 9', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 10', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 11', price: '₹350', image: 'Earring collection image.jpg' },
+							{ name: 'Korean 1', price: '₹65', image: 'Earrings/Korean 1.jpeg' },
+							{ name: 'Korean 2', price: '₹65', image: 'Earrings/Korean 2.jpeg' },
+							{ name: 'Korean 3', price: '₹65', image: 'Earrings/Korean 4.jpeg' },
+							{ name: 'Korean 4', price: '₹65', image: 'Earrings/Korean 5.png' },
+							{ name: 'Korean 5', price: '₹65', image: 'Earrings/Korean 6.png' },
+							{ name: 'Korean 6', price: '₹65', image: 'Earrings/Korean 7.jpeg' },
+							{ name: 'Korean 7', price: '₹65', image: 'Earrings/Korean 8.jpeg' },
+							{ name: 'Korean 8', price: '₹65', image: 'Earrings/Korean 10.jpeg' },
+							{ name: 'Korean 9', price: '₹65', image: 'Earrings/Korean 11.jpeg' },
+							{ name: 'Korean 10', price: '₹65', image: 'Earrings/Korean 12.jpeg' },
+							{ name: 'Korean 11', price: '₹65', image: 'Earrings/Korean 14.jpeg' },
 							{ name: 'Korean 12', price: '₹350', image: 'Earring collection image.jpg' },
 							{ name: 'Korean 13', price: '₹350', image: 'Earring collection image.jpg' },
 							{ name: 'Korean 14', price: '₹350', image: 'Earring collection image.jpg' },
 							{ name: 'Korean 15', price: '₹350', image: 'Earring collection image.jpg' },
 							{ name: 'Korean 16', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 17', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 18', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 19', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 20', price: '₹350', image: 'Earring collection image.jpg' }
+							{ name: 'Korean 17', price: '₹350', image: 'Earring collection image.jpg' }
 						]
 					},
 					{
@@ -660,6 +672,8 @@
 		document.getElementById('product-image').alt = product.name;
 		const variantPicker = document.getElementById('model-variants');
 		const variantOptions = document.getElementById('variant-options');
+		const variantSortControl = document.getElementById('variant-sort-control');
+		const variantSort = document.getElementById('variant-sort');
 		const whatsappLink = document.getElementById('whatsapp-link');
 		const shareButton = document.getElementById('share-product');
 		const shareStatus = document.getElementById('share-status');
@@ -670,6 +684,7 @@
 		const getCartPieces = (items) => items.reduce((sum, item) => sum + (item.quantity || 1), 0);
 		productCartCount.textContent = getCartPieces(JSON.parse(localStorage.getItem('vintoera-cart') || '[]'));
 		let selectedVariant = null;
+		let currentVariantOptions = [];
 		let selectedPosterSize = null;
 		let selectedVariantGroup = null;
 		let restoringShoppingReturn = false;
@@ -679,6 +694,7 @@
 		const quantityTotal = document.getElementById('quantity-total');
 		const quantitySummaryLabel = document.getElementById('quantity-summary-label');
 		const getPriceAmount = (price) => Number(price.replace(/[^0-9.]/g, ''));
+		variantSort.addEventListener('change', () => renderVariantOptions(currentVariantOptions));
 		shareButton.addEventListener('click', async () => {
 			const shareUrl = new URL(window.location.href);
 			if (selectedPosterSize) shareUrl.searchParams.set('posterSize', selectedPosterSize.name);
@@ -817,11 +833,28 @@
 		}
 
 		function renderVariantOptions(variants) {
+			currentVariantOptions = variants;
+			variantSortControl.hidden = variants.length < 2;
 			variantOptions.replaceChildren();
-			variants.forEach((variant) => {
+			const sortedVariants = variants.map((variant, index) => ({ variant, index }));
+			if (variantSort.value === 'price-low-high') {
+				sortedVariants.sort((first, second) =>
+					getPriceAmount(first.variant.price) - getPriceAmount(second.variant.price) || first.index - second.index
+				);
+			} else if (variantSort.value === 'price-high-low') {
+				sortedVariants.sort((first, second) =>
+					getPriceAmount(second.variant.price) - getPriceAmount(first.variant.price) || first.index - second.index
+				);
+			} else if (variantSort.value === 'name-asc') {
+				sortedVariants.sort((first, second) =>
+					first.variant.name.localeCompare(second.variant.name, undefined, { numeric: true, sensitivity: 'base' }) || first.index - second.index
+				);
+			}
+			sortedVariants.forEach(({ variant }) => {
 				const option = document.createElement('button');
 				option.className = 'variant-option';
 				option.type = 'button';
+				if (selectedVariant === variant) option.classList.add('selected');
 				const optionImage = document.createElement('img');
 				optionImage.className = 'variant-thumb';
 				optionImage.src = variant.image || (variant.images && variant.images[0]) || product.image;
@@ -864,6 +897,8 @@
 		}
 
 		function renderVariantGroups(groups) {
+			currentVariantOptions = [];
+			variantSortControl.hidden = true;
 			variantOptions.replaceChildren();
 			groups.forEach((group) => {
 				const option = document.createElement('button');
