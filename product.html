@@ -31,6 +31,8 @@
 		<section class="product-detail">
 			<div class="product-visual">
 				<div class="detail-image"><img id="product-image" src="" alt=""><button class="wishlist-heart" id="wishlist-button" type="button" aria-label="Save this item to your wishlist" aria-pressed="false">♡</button><button class="previous-image" id="previous-image" type="button" aria-label="Show previous product image" hidden>‹</button><button class="next-image" id="next-image" type="button" aria-label="Show next product image" hidden>›</button></div>
+				<p id="product-description">A delicate everyday chain with a warm gold finish. Lightweight, versatile, and made to layer beautifully with the pieces you already love.</p>
+				<ul class="details-list" id="product-details"></ul>
 				<div class="product-image-actions">
 					<div class="quantity-picker" aria-label="Quantity">
 						<button type="button" id="quantity-decrease" aria-label="Decrease quantity">−</button>
@@ -76,8 +78,6 @@
 					<div class="variant-options" id="variant-options"></div>
 				</div>
 				<div class="rule"></div>
-				<p id="product-description">A delicate everyday chain with a warm gold finish. Lightweight, versatile, and made to layer beautifully with the pieces you already love.</p>
-				<ul class="details-list" id="product-details"></ul>
 				<a class="instagram-link" href="https://www.instagram.com/vintoera?stkn=NDZ3bmsxb2o0eTZz" target="_blank" rel="noreferrer">See more from Vintoera on Instagram <span aria-hidden="true">↗</span></a>
 			</div>
 		</section>
@@ -92,8 +92,8 @@
 				name: 'Poster Collection',
 				price: '₹149',
 				image: 'poster-collection-preview.svg',
-				description: 'Choose a poster size, then browse 20 designs in that collection.',
-				details: ['Three poster sizes to choose from', 'Twenty editable poster designs in each size', 'Update each poster’s image, price, and description in the poster collection data'],
+				description: 'Choose a poster size, then browse the available designs in that collection.',
+				details: ['Three poster sizes to choose from', 'Design options and prices vary by size', 'Ask us about customized poster sets'],
 				posterSizes: [
 					{
 						name: 'A3 Poster Collection',
@@ -126,8 +126,8 @@
 					{
 						name: 'Medium Poster Set',
 						price: '₹199',
-						description: 'Browse 20 medium-size poster designs, ideal for a small gallery wall.',
-						image: 'poster-collection-preview.svg',
+						description: 'Browse medium-size poster designs, including an 8-piece Berserk set. Customized poster sets are also available.',
+						image: 'Berserk Medium Poster Set 01.jpeg',
 						posters: [
 							{ name: 'Medium Poster Design 01 — Botanical Bloom', price: '₹199', image: 'poster-collection-preview.svg', description: 'Medium botanical print featuring a graceful floral study in warm natural tones.' },
 							{ name: 'Medium Poster Design 02 — Garden Study', price: '₹199', image: 'poster-collection-preview.svg', description: 'Medium garden-inspired print with a calm, leafy composition.' },
@@ -148,7 +148,8 @@
 							{ name: 'Medium Poster Design 17 — Petal Garden', price: '₹199', image: 'poster-collection-preview.svg', description: 'Medium garden artwork celebrating soft petal shapes and natural forms.' },
 							{ name: 'Medium Poster Design 18 — Botanical Muse', price: '₹199', image: 'poster-collection-preview.svg', description: 'Medium art print with a graceful botanical theme.' },
 							{ name: 'Medium Poster Design 19 — Floral Calm', price: '₹199', image: 'poster-collection-preview.svg', description: 'Medium calming floral composition for a bedroom or living space.' },
-							{ name: 'Medium Poster Design 20 — Nature in Bloom', price: '₹199', image: 'poster-collection-preview.svg', description: 'Medium nature-inspired poster with a fresh, blooming theme.' }
+							{ name: 'Medium Poster Design 20 — Nature in Bloom', price: '₹199', image: 'poster-collection-preview.svg', description: 'Medium nature-inspired poster with a fresh, blooming theme.' },
+							{ name: 'Berserk 8-Piece Poster Set', price: '₹159', unitLabel: 'set', image: 'Berserk Medium Poster Set 01.jpeg', images: ['Berserk Medium Poster Set 01.jpeg', 'Berserk Medium Poster Set 02.jpeg'], description: 'A medium-size set of 8 Berserk posters. Customized poster sets are also available; contact us to discuss your preferred designs.' }
 						]
 					},
 					{
@@ -191,8 +192,9 @@
 					{ name: 'Dark Beaded Star Clips', price: '₹59', image: 'Kids Beaded Clips Dark 01.jpeg', description: 'A set of dark-toned beaded star hair clips.' },
 					{ name: 'Colourful Beaded Star Clips', price: '₹59', image: 'Kids Beaded Clips Pastel 02.jpeg', description: 'A colourful set of beaded star hair clips in bright pastel shades.' },
 					{ name: 'Flower & Character Clips', price: '₹45', image: 'Kids Flower Clips 03.jpeg', description: 'A playful assortment of flower and character hair clips in cheerful colours.' },
-					{ name: 'Kids Edition Design 04', price: 'Coming soon', image: 'Kids Edition.jpg', description: 'Product details coming soon.', comingSoon: true },
-					{ name: 'Kids Edition Design 05', price: 'Coming soon', image: 'Kids Edition.jpg', description: 'Product details coming soon.', comingSoon: true }
+					{ name: 'Shinchan Character Figure', price: '₹249', image: 'Kids Shinchan Figure 01.jpeg', images: ['Kids Shinchan Figure 01.jpeg', 'Kids Shinchan Figure 02.jpeg', 'Kids Shinchan Figure 03.jpeg'], description: 'A Shinchan character figure shown from several angles.' },
+					{ name: 'Kids Edition Design 04', price: 'Coming soon', image: 'Kids Edition.jpg', description: 'Kids Edition Design 04 is being prepared; details will follow soon.', comingSoon: true },
+					{ name: 'Kids Edition Design 05', price: 'Coming soon', image: 'Kids Edition.jpg', description: 'Kids Edition Design 05 is being prepared; details will follow soon.', comingSoon: true }
 				]
 			},
 			chain: {
@@ -214,21 +216,23 @@
 					{ name: 'Butterfly Layered Chain', price: '₹250', image: 'Butterfly Layered Chain 03.jpeg', images: ['Butterfly Layered Chain 03.jpeg', 'Butterfly Layered Chain 02.jpeg', 'Butterfly Layered Chain 01.jpeg'], description: 'A silver-tone layered chain featuring a crystal accent and a delicate butterfly pendant.' },
 					{ name: 'Golden Heart Chain', price: '₹149', image: 'Golden Heart Chain 01.jpeg', images: ['Golden Heart Chain 01.jpeg', 'Golden Heart Chain 02.jpeg', 'Golden Heart Chain 03.jpeg'], description: 'A gold-tone snake chain with a polished heart pendant, available with three matching views.' },
 					{ name: 'Golden Ring Chain', price: '₹129', image: 'Golden Ring Chain 01.jpeg', images: ['Golden Ring Chain 01.jpeg', 'Golden Ring Chain 02.jpeg'], description: 'A gold-tone chain with a black-stone circular pendant, available with two matching views.' },
-					{ name: 'Chain Design 10', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 10. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 11', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 11. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 12', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 12. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 13', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 13. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 14', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 14. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 15', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 15. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 16', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 16. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 17', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 17. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 18', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 18. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 19', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 19. Replace the photo and description with this chain’s link style, finish, and styling details.' },
-					{ name: 'Chain Design 20', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Placeholder for chain design 20. Replace the photo and description with this chain’s link style, finish, and styling details.' },
+					{ name: 'Chain Design 10', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 10 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 11', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 11 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 12', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 12 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 13', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 13 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 14', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 14 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 15', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 15 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 16', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 16 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 17', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 17 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 18', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 18 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 19', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 19 is awaiting its dedicated product photo and finish details.' },
+					{ name: 'Chain Design 20', price: '₹250', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85', description: 'Chain Design 20 is awaiting its dedicated product photo and finish details.' },
 					{ name: 'Oxidised Floral Necklace 01', price: '₹199', image: 'Oxidised Floral Necklace 01.jpeg', description: 'An oxidised silver-tone necklace with a yellow-green floral pendant and delicate dangling details.' },
 					{ name: 'Oxidised Floral Necklace 02', price: '₹199', image: 'Oxidised Floral Necklace 02.png', description: 'An oxidised silver-tone necklace with a pink and green floral pendant and delicate dangling details.' },
 					{ name: 'Oxidised Floral Necklace 03', price: '₹199', image: 'Oxidised Floral Necklace 03.jpeg', description: 'An oxidised silver-tone necklace with a teal and green floral pendant and delicate dangling details.' },
-					{ name: 'Gold Floral Heart Pendant Chain', price: '₹250', image: 'Gold Floral Heart Chain 01.jpeg', images: ['Gold Floral Heart Chain 01.jpeg', 'Gold Floral Heart Chain 02.jpeg', 'Gold Floral Heart Chain 03.jpeg'], description: 'A gold-tone chain with a floral heart pendant, shown from three angles.' }
+					{ name: 'Gold Floral Heart Pendant Chain - Design 01', price: '₹250', image: 'Gold Floral Heart Chain 01.jpeg', description: 'A gold-tone chain finished with a sparkling flower pendant.' },
+					{ name: 'Gold Floral Heart Pendant Chain - Design 02', price: '₹250', image: 'Gold Floral Heart Chain 02.jpeg', description: 'A delicate gold chain with a polished heart-shaped pendant.' },
+					{ name: 'Gold Floral Heart Pendant Chain - Design 03', price: '₹250', image: 'Gold Floral Heart Chain 03.jpeg', description: 'A gold-tone heart pendant brightened by tiny colourful stones.' }
 				]
 			},
 			'phone-charms': { name: 'Phone Charms', price: '₹119', image: 'PXL_20260913_131755451.PORTRAIT.ORIGINAL~2.jpg', description: 'Playful handmade phone charms with colourful beads and cheerful shapes. Choose the model that feels most like you.', details: ['Colourful bead and charm details', 'A playful accessory for your phone', 'Handle the attachment loop gently'], variants: [
@@ -241,8 +245,8 @@
 				{ name: 'Butterfly Garden', price: '₹119', image: 'Butterfly Garden.png', description: 'A whimsical phone charm with butterfly and garden-inspired colours.' },
 				{ name: 'Lemon Hearts', price: '₹119', image: 'Lemon Hearts.png', description: 'A fresh lemon-inspired colour palette paired with cheerful heart details.' },
 				{ name: 'Heart & Flower', price: '₹119', image: 'Heart & Flower.png', description: 'A charming combination of heart and flower details in one colourful design.' },
-				{ name: 'Soft Blue Hearts', price: '₹119', image: 'Soft Blue Hearts.png', description: 'A gentle soft-blue phone charm decorated with heart-shaped accents.' },
-				{ name: 'hard Blue Hearts', price: '₹119', image: 'Soft Blue Hearts.png', description: 'A gentle soft-blue phone charm decorated with heart-shaped accents.' },
+				{ name: 'Soft Blue Hearts', price: '₹119', image: 'Soft Blue Hearts.png', description: 'Soft-blue hearts add a gentle pop of colour to your phone.' },
+				{ name: 'hard Blue Hearts', price: '₹119', image: 'Soft Blue Hearts.png', description: 'A string of pale blue hearts gives your phone a playful finish.' },
 				{ name: 'Phone Charm 01', price: '₹139', image: 'Phone Charm 01.jpeg', description: 'A pearl-beaded phone charm with gold-toned charms and a blue evil-eye pendant.' },
 				{ name: 'Phone Charm 02', price: '₹139', image: 'Phone Charm 02.jpeg', description: 'A pearl-beaded phone charm with gold-toned sea and starfish charms.' },
 				{ name: 'Phone Charm 03', price: '₹139', image: 'Phone Charm 03.jpeg', description: 'A blue-beaded phone charm with evil-eye and gold-toned accents.' },
@@ -258,26 +262,26 @@
 				description: 'Browse anklet designs and select the one you love.',
 				details: ['Choose from 25 anklet designs', 'Select a design to see its image and price'],
 				variants: [
-					{ name: 'Anklet 1', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 2', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 3', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 4', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 5', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 6', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 7', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 8', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 9', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 10', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 11', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 12', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 13', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 14', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 15', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 16', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 17', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 18', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 19', price: '₹280', image: 'Ank front image.jpg' },
-					{ name: 'Anklet 20', price: '₹280', image: 'Ank front image.jpg' },
+					{ name: 'Anklet 1', price: '₹280', image: 'Ank front image.jpg', description: 'A fine gold-tone anklet dotted with purple stones and green leaf accents.' },
+					{ name: 'Anklet 2', price: '₹280', image: 'Ank front image.jpg', description: 'Green leaf-shaped stones and lilac accents enliven this delicate chain.' },
+					{ name: 'Anklet 3', price: '₹280', image: 'Ank front image.jpg', description: 'Tiny gold beads alternate with purple-and-green botanical motifs.' },
+					{ name: 'Anklet 4', price: '₹280', image: 'Ank front image.jpg', description: 'A slim chain carries small green leaves and lilac crystal details.' },
+					{ name: 'Anklet 5', price: '₹280', image: 'Ank front image.jpg', description: 'A gold-tone anklet with evenly spaced colourful stone accents.' },
+					{ name: 'Anklet 6', price: '₹280', image: 'Ank front image.jpg', description: 'Purple and green stones create a bright floral rhythm along the chain.' },
+					{ name: 'Anklet 7', price: '₹280', image: 'Ank front image.jpg', description: 'Warm gold links meet vivid leaf motifs for an easy everyday accent.' },
+					{ name: 'Anklet 8', price: '₹280', image: 'Ank front image.jpg', description: 'A fine ankle chain finished with purple stones and green details.' },
+					{ name: 'Anklet 9', price: '₹280', image: 'Ank front image.jpg', description: 'Small gold beads frame delicate botanical accents on this anklet.' },
+					{ name: 'Anklet 10', price: '₹280', image: 'Ank front image.jpg', description: 'Repeated green leaves and lilac stones brighten a slender chain.' },
+					{ name: 'Anklet 11', price: '₹280', image: 'Ank front image.jpg', description: 'Purple crystals and tiny green leaves add colour to this fine anklet.' },
+					{ name: 'Anklet 12', price: '₹280', image: 'Ank front image.jpg', description: 'A graceful gold-tone chain with small floral stone details.' },
+					{ name: 'Anklet 13', price: '₹280', image: 'Ank front image.jpg', description: 'Lilac stones sit between green leaf accents along this delicate chain.' },
+					{ name: 'Anklet 14', price: '₹280', image: 'Ank front image.jpg', description: 'A subtle ankle-chain style with spaced purple and green details.' },
+					{ name: 'Anklet 15', price: '₹280', image: 'Ank front image.jpg', description: 'Gold-tone links and gemstone-style leaves give this anklet a soft sparkle.' },
+					{ name: 'Anklet 16', price: '₹280', image: 'Ank front image.jpg', description: 'Bright purple stones and green leaves embellish this fine chain.' },
+					{ name: 'Anklet 17', price: '₹280', image: 'Ank front image.jpg', description: 'Floral accents bring gentle colour to a slim gold-tone anklet.' },
+					{ name: 'Anklet 18', price: '₹280', image: 'Ank front image.jpg', description: 'A light chain anklet decorated with small purple-and-green motifs.' },
+					{ name: 'Anklet 19', price: '₹280', image: 'Ank front image.jpg', description: 'Alternating leaf and crystal accents add a little ankle sparkle.' },
+					{ name: 'Anklet 20', price: '₹280', image: 'Ank front image.jpg', description: 'A slender gold-tone anklet marked by delicate green and lilac stones.' },
 					{ name: 'Evil Eye Anklet', price: '₹149', image: 'Evil Eye Anklet 01.jpeg', images: ['Evil Eye Anklet 01.jpeg', 'Evil Eye Anklet 02.jpeg', 'Evil Eye Anklet 03.jpeg', 'Evil Eye Anklet 04.jpeg'], description: 'A black-beaded anklet accented with blue evil-eye charms and silver-tone details.' },
 					{ name: 'Evil Eye Anklet - Green', price: '₹149', image: 'Evil Eye Anklet Green.jpeg', description: 'A black-beaded anklet with green evil-eye accents and silver-tone details.' },
 					{ name: 'Evil Eye Anklet - Red', price: '₹149', image: 'Evil Eye Anklet Red.jpeg', description: 'A black-beaded anklet with red evil-eye accents and silver-tone details.' },
@@ -293,26 +297,26 @@
 				description: 'A refined collection of resin chains featuring preserved-flower details, designed to bring colour and character to everyday dressing.',
 				details: ['Resin pendant with decorative floral detail', 'Individual floral patterns and colours', 'Store away from heat and direct sunlight'],
 				variants: [
-					{ name: 'Lunova Chain Design 01', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 01. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 02', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 02. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 03', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 03. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 04', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 04. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 05', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 05. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 06', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 06. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 07', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 07. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 08', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 08. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 09', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 09. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 10', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 10. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 11', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 11. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 12', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 12. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 13', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 13. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 14', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 14. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 15', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 15. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 16', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 16. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 17', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 17. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 18', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 18. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 19', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 19. Replace with its flower colour, resin finish, pendant shape, and chain style.' },
-					{ name: 'Lunova Chain Design 20', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Placeholder chain design 20. Replace with its flower colour, resin finish, pendant shape, and chain style.' }
+					{ name: 'Lunova Chain Design 01', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Pressed flowers sit in clear resin for a delicate botanical pendant.' },
+					{ name: 'Lunova Chain Design 02', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A floral resin pendant gives this chain a natural, handcrafted feel.' },
+					{ name: 'Lunova Chain Design 03', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A simple chain keeps the preserved-flower resin detail in focus.' },
+					{ name: 'Lunova Chain Design 04', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Botanical details sealed in resin add colour to this necklace.' },
+					{ name: 'Lunova Chain Design 05', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A lightweight chain finished with a small floral resin focal point.' },
+					{ name: 'Lunova Chain Design 06', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Preserved blooms bring a soft, nature-inspired accent to this pendant.' },
+					{ name: 'Lunova Chain Design 07', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A clear resin setting highlights delicate pressed-flower details.' },
+					{ name: 'Lunova Chain Design 08', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Floral resin artwork adds a gentle pop of colour to a fine chain.' },
+					{ name: 'Lunova Chain Design 09', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A botanical pendant brings a handmade touch to everyday layering.' },
+					{ name: 'Lunova Chain Design 10', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Pressed-flower resin lends this necklace a delicate, natural finish.' },
+					{ name: 'Lunova Chain Design 11', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A floral centre gives this understated chain its point of interest.' },
+					{ name: 'Lunova Chain Design 12', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Small botanical details create a distinctive resin pendant.' },
+					{ name: 'Lunova Chain Design 13', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'This pendant preserves natural flowers in a smooth resin finish.' },
+					{ name: 'Lunova Chain Design 14', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A fine chain and floral resin charm make an easy layered piece.' },
+					{ name: 'Lunova Chain Design 15', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A colourful pressed-flower pendant adds character to a simple chain.' },
+					{ name: 'Lunova Chain Design 16', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'Resin-set blooms lend a softly polished finish to this necklace.' },
+					{ name: 'Lunova Chain Design 17', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A nature-inspired pendant makes this chain a gentle focal point.' },
+					{ name: 'Lunova Chain Design 18', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'The delicate floral insert brings colour to a smooth resin charm.' },
+					{ name: 'Lunova Chain Design 19', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A small pressed-flower detail gives this necklace a personal feel.' },
+					{ name: 'Lunova Chain Design 20', price: '₹250', image: 'Resin chains front image 2.jpg', description: 'A botanical resin pendant completes this chain with a fresh accent.' }
 				]
 			},
 			'resin-chain': {
@@ -326,130 +330,134 @@
 						name: 'Studs',
 						image: 'Earrings/Studs 1.png',
 						variants: [
-							{ name: 'Studs 1', price: '₹65', image: 'Earrings/Studs 1.png' },
-							{ name: 'Studs 2', price: '₹55', image: 'Earrings/Studs 2.png' },
-							{ name: 'Studs 3', price: '₹40', image: 'Earrings/Studs 3.png' },
-							{ name: 'Studs 4', price: '₹35', image: 'Earrings/Studs 4.png' },
-							{ name: 'Studs 5', price: '₹35', image: 'Earrings/Studs 5.png' },
-							{ name: 'Studs 6', price: '₹65', image: 'Earrings/Studs 6.png' },
-							{ name: 'Studs 7', price: '₹20', image: 'Earrings/Studs 7.jpeg' },
-							{ name: 'Studs 8', price: '₹65', image: 'Earrings/Studs 8.jpeg' },
-							{ name: 'Studs 9', price: '₹350', image: 'Earrings/Studs 9.jpeg' },
-							{ name: 'Studs 21 - Cream Floral', price: '₹75', image: 'Flower Studs Cream.jpeg', images: ['Flower Studs Cream.jpeg', 'Flower Studs Group.jpeg'] },
-							{ name: 'Studs 22 - Peach Floral', price: '₹75', image: 'Flower Studs Peach.jpeg', images: ['Flower Studs Peach.jpeg', 'Flower Studs Group.jpeg'] },
-							{ name: 'Studs 23 - Blue Floral', price: '₹75', image: 'Flower Studs Blue.jpeg', images: ['Flower Studs Blue.jpeg', 'Flower Studs Group.jpeg'] },
-							{ name: 'Studs 24 - Pink Floral', price: '₹75', image: 'Flower Studs Pink.jpeg', images: ['Flower Studs Pink.jpeg', 'Flower Studs Group.jpeg'] },
-							{ name: 'Studs 25 - Lavender Floral', price: '₹75', image: 'Flower Studs Lavender.jpeg', images: ['Flower Studs Lavender.jpeg', 'Flower Studs Group.jpeg'] }
+							{ name: 'Studs 1', price: '₹65', image: 'Earrings/Studs 1.png', description: 'Tiny gold-tone studs with delicate floral details for an easy everyday accent.' },
+							{ name: 'Studs 2', price: '₹55', image: 'Earrings/Studs 2.png', description: 'Silver bow studs with a polished finish and petite crystal accents.' },
+							{ name: 'Studs 3', price: '₹40', image: 'Earrings/Studs 3.png', description: 'Cherry-red studs add a playful pop of colour to simple looks.' },
+							{ name: 'Studs 4', price: '₹35', image: 'Earrings/Studs 4.png', description: 'Glossy black oval stones sit in detailed silver-tone settings.' },
+							{ name: 'Studs 5', price: '₹35', image: 'Earrings/Studs 5.png', description: 'Pearl-look teardrops framed with ornate silver-tone detailing.' },
+							{ name: 'Studs 6', price: '₹65', image: 'Earrings/Studs 6.png', description: 'A mix of petite gold-tone studs with soft floral shapes.' },
+							{ name: 'Studs 7', price: '₹20', image: 'Earrings/Studs 7.jpeg', description: 'Textured silver-tone ball studs offer a simple, versatile finish.' },
+							{ name: 'Studs 8', price: '₹65', image: 'Earrings/Studs 8.jpeg', description: 'Colourful floral motifs bring a bright, illustrated touch to these earrings.' },
+							{ name: 'Studs 9', price: '₹350', image: 'Earrings/Studs 9.jpeg', description: 'Silver-tone floral clusters create a sparkling statement at the ear.' },
+							{ name: 'Studs 21 - Cream Floral', price: '₹75', image: 'Flower Studs Cream.jpeg', images: ['Flower Studs Cream.jpeg', 'Flower Studs Group.jpeg'], description: 'Cream flower studs with a soft centre and a delicate petal shape.' },
+							{ name: 'Studs 22 - Peach Floral', price: '₹75', image: 'Flower Studs Peach.jpeg', images: ['Flower Studs Peach.jpeg', 'Flower Studs Group.jpeg'], description: 'Peach floral studs add a warm pastel accent to everyday outfits.' },
+							{ name: 'Studs 23 - Blue Floral', price: '₹75', image: 'Flower Studs Blue.jpeg', images: ['Flower Studs Blue.jpeg', 'Flower Studs Group.jpeg'], description: 'Blue flower studs bring a cool, fresh note to your look.' },
+							{ name: 'Studs 24 - Pink Floral', price: '₹75', image: 'Flower Studs Pink.jpeg', images: ['Flower Studs Pink.jpeg', 'Flower Studs Group.jpeg'], description: 'Pink floral studs finish a simple outfit with a gentle pop.' },
+							{ name: 'Studs 25 - Lavender Floral', price: '₹75', image: 'Flower Studs Lavender.jpeg', images: ['Flower Studs Lavender.jpeg', 'Flower Studs Group.jpeg'], description: 'Lavender flower studs give a soft colour lift with a neat profile.' },
+							{ name: 'Studs 26 - Gold Textured', price: '₹45', image: 'Gold Textured Stud Earrings.jpeg', description: 'Gold-tone textured stud earrings with an ornate finish.' }
 						]
 					},
 					{
 						name: 'Elegant',
 						image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.22 PM.jpeg',
 						variants: [
-							{ name: 'Elegant 1', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.22 PM.jpeg' },
-							{ name: 'Elegant 2', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM (1).jpeg' },
-							{ name: 'Elegant 3', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM (2).jpeg' },
-							{ name: 'Elegant 4', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM.jpeg' },
-							{ name: 'Elegant 5', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.24 PM (1).jpeg' },
-							{ name: 'Elegant 6', price: '₹50', image: 'Earrings/Western 6 and 7.png' },
-							{ name: 'Elegant 7', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.32 PM.jpeg' },
-							{ name: 'Elegant 8', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.33 PM.jpeg' },
-							{ name: 'Elegant 9', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (1).jpeg' },
-							{ name: 'Elegant 10', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (2).jpeg' },
-							{ name: 'Elegant 11', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (3).jpeg' },
-							{ name: 'Elegant 12', price: '₹70', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM.jpeg' },
-							{ name: 'Elegant 13', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.36 PM (1).jpeg' },
-							{ name: 'Elegant 14', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.36 PM.jpeg' },
-							{ name: 'Elegant 15', price: '₹80', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM (1).jpeg' },
-							{ name: 'Elegant 16', price: '₹80', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM (2).jpeg' },
-							{ name: 'Elegant 17', price: '₹60', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM.jpeg' },
-							{ name: 'Elegant 18', price: '₹80', image: 'Earrings/photo-collage.png.png' },
-							{ name: 'Elegant 19', price: '₹40', image: 'Earrings/photo-collage.png (1).png' },
-							{ name: 'Elegant 20', price: '₹89', image: 'Earrings/Western 20.jpeg' },
-							{ name: 'Elegant 21', price: '₹99', image: 'Earrings/Western 21.jpeg' },
-							{ name: 'Elegant 22', price: '₹99', image: 'Earrings/Western 22.jpeg' },
-							{ name: 'Elegant 23', price: '₹119', image: 'Earrings/Western 23.jpeg' },
-							{ name: 'Elegant 24', price: '₹119', image: 'Earrings/Western 24.jpeg' },
-							{ name: 'Elegant 25', price: '₹150', image: 'Earrings/Elegant 30.png' }
+							{ name: 'Elegant 1', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.22 PM.jpeg', description: 'Silver-tone drops with deep-toned floral accents and a graceful profile.' },
+							{ name: 'Elegant 2', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM (1).jpeg', description: 'Long silver-tone earrings with a delicate floral motif.' },
+							{ name: 'Elegant 3', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM (2).jpeg', description: 'Floral drops bring green and rose accents to a polished silver finish.' },
+							{ name: 'Elegant 4', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.23 PM.jpeg', description: 'Silver-tone chandelier drops with dark floral detailing.' },
+							{ name: 'Elegant 5', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.24 PM (1).jpeg', description: 'Gold-tone pearl drops with a rounded, softly textured finish.' },
+							{ name: 'Elegant 6', price: '₹50', image: 'Earrings/Western 6 and 7.png', description: 'Bright floral drops mix vivid colours for a playful statement.' },
+							{ name: 'Elegant 7', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.32 PM.jpeg', description: 'Silver floral drops with a colourful centre add a fresh accent.' },
+							{ name: 'Elegant 8', price: '₹50', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.33 PM.jpeg', description: 'Layered silver-tone drops finish in ornate bell-shaped details.' },
+							{ name: 'Elegant 9', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (1).jpeg', description: 'Fine gold-tone drops with pale bead details keep the look light.' },
+							{ name: 'Elegant 10', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (2).jpeg', description: 'Slim silver-tone drops with dark stones add a subtle contrast.' },
+							{ name: 'Elegant 11', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM (3).jpeg', description: 'Deep burgundy drops with tiered bead details make a rich accent.' },
+							{ name: 'Elegant 12', price: '₹70', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.35 PM.jpeg', description: 'Colourful statement drops with a fan-like ornamental design.' },
+							{ name: 'Elegant 13', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.36 PM (1).jpeg', description: 'Blue-and-silver drops bring a jewel-toned finish to a classic shape.' },
+							{ name: 'Elegant 14', price: '₹40', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.36 PM.jpeg', description: 'Olive accents and gold-tone beadwork create a traditional drop style.' },
+							{ name: 'Elegant 15', price: '₹80', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM (1).jpeg', description: 'Turquoise and red details brighten these ornate statement earrings.' },
+							{ name: 'Elegant 16', price: '₹80', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM (2).jpeg', description: 'A bold turquoise-and-gold design with layered decorative details.' },
+							{ name: 'Elegant 17', price: '₹60', image: 'Earrings/WhatsApp Image 2026-12-07 at 4.16.37 PM.jpeg', description: 'Green and gold layered drops bring an ornamental finish.' },
+							{ name: 'Elegant 18', price: '₹80', image: 'Earrings/photo-collage.png.png', description: 'Floral statement earrings combine bright colour with silver-tone detail.' },
+							{ name: 'Elegant 19', price: '₹40', image: 'Earrings/photo-collage.png (1).png', description: 'A colourful floral design with aqua and pink accents.' },
+							{ name: 'Elegant 20', price: '₹89', image: 'Earrings/Western 20.jpeg', description: 'Silver-tone chandelier drops with delicate round bead accents.' },
+							{ name: 'Elegant 21', price: '₹99', image: 'Earrings/Western 21.jpeg', description: 'Bright traditional drops with intricate multicolour decoration.' },
+							{ name: 'Elegant 22', price: '₹99', image: 'Earrings/Western 22.jpeg', description: 'Navy and silver jhumkas with an ornate peacock-style detail.' },
+							{ name: 'Elegant 23', price: '₹119', image: 'Earrings/Western 23.jpeg', description: 'Antique-gold drops with green and red stone accents.' },
+							{ name: 'Elegant 24', price: '₹119', image: 'Earrings/Western 24.jpeg', description: 'Gold-tone circular drops centred with a bright stone and clear detailing.' },
+							{ name: 'Elegant 25', price: '₹150', image: 'Earrings/Elegant 30.png', description: 'Turquoise and green beadwork gives these drops a bold silhouette.' }
 						]
 					},
 					{
 						name: 'Jumkhas',
 						image: 'Earrings/Jumkhas 1.jpeg',
 						variants: [
-							{ name: 'Jumkhas 1', price: '₹69', image: 'Earrings/Jumkhas 1.jpeg' },
-							{ name: 'Jumkhas 2', price: '₹119', image: 'Earrings/Jumkhas 2.jpeg' },
-							{ name: 'Jumkhas 3', price: '₹119', image: 'Earrings/Jumkhas 3.jpeg' },
-							{ name: 'Jumkhas 4', price: '₹79', image: 'Earrings/Jumkhas 4.jpeg' },
-							{ name: 'Jumkhas 5', price: '₹75', image: 'Earrings/Jumkhas 5.jpeg' },
-							{ name: 'Jumkhas 6', price: '₹75', image: 'Earrings/Jumkhas 6.jpeg' },
-							{ name: 'Jumkhas 7', price: '₹69', image: 'Earrings/Jumkhas 7.jpeg' },
-							{ name: 'Jumkhas 8', price: '₹79', image: 'Earrings/Jumkhas 8.jpeg' },
-							{ name: 'Jumkhas 9', price: '₹119', image: 'Earrings/Jumkhas 9.jpeg' },
-							{ name: 'Jumkhas 10', price: '₹79', image: 'Earrings/Jumkhas 10.jpeg' },
-							{ name: 'Jumkhas 11', price: '₹59', image: 'Earrings/Jumkhas 11.jpeg' },
-							{ name: 'Jumkhas 12', price: '₹129', image: 'Earrings/Jumkhas 12.jpeg' },
-							{ name: 'Jumkhas 13', price: '₹119', image: 'Earrings/Jumkhas 13.jpeg' },
-							{ name: 'Jumkhas 14', price: '₹89', image: 'Earrings/Jumkhas 14.jpeg' },
-							{ name: 'Jumkhas 15', price: '₹119', image: 'Earrings/Jumkhas 15.jpeg' },
-							{ name: 'Jumkhas 16', price: '₹129', image: 'Earrings/Jumkhas 16.jpeg' },
-							{ name: 'Jumkhas 17', price: '₹79', image: 'Earrings/Jumkhas 17.jpeg' },
-							{ name: 'Jumkhas 18', price: '₹70', image: 'Earrings/Jumkhas 18.jpeg' },
-							{ name: 'Jumkhas 19', price: '₹69', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 20', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Jumkhas 21', price: '₹39', image: 'Earrings/Jumkhas 21.jpeg' }
+							{ name: 'Jumkhas 1', price: '₹69', image: 'Earrings/Jumkhas 1.jpeg', description: 'Silver-tone jhumkas with pearl-like tops and a colourful dome.' },
+							{ name: 'Jumkhas 2', price: '₹119', image: 'Earrings/Jumkhas 2.jpeg', description: 'Gold jhumkas pair green oval stones with dangling bead details.' },
+							{ name: 'Jumkhas 3', price: '₹119', image: 'Earrings/Jumkhas 3.jpeg', description: 'Amber-tone stones top these golden jhumkas with a classic bell shape.' },
+							{ name: 'Jumkhas 4', price: '₹79', image: 'Earrings/Jumkhas 4.jpeg', description: 'Layered silver-tone filigree gives these jhumkas a statement finish.' },
+							{ name: 'Jumkhas 5', price: '₹75', image: 'Earrings/Jumkhas 5.jpeg', description: 'Rose-pink stones bring a soft accent to these silver-tone drops.' },
+							{ name: 'Jumkhas 6', price: '₹75', image: 'Earrings/Jumkhas 6.jpeg', description: 'Blue and silver details give these jhumkas a jewel-toned look.' },
+							{ name: 'Jumkhas 7', price: '₹69', image: 'Earrings/Jumkhas 7.jpeg', description: 'Clustered crystal accents sparkle across a rounded silver dome.' },
+							{ name: 'Jumkhas 8', price: '₹79', image: 'Earrings/Jumkhas 8.jpeg', description: 'Turquoise and red touches brighten this ornate traditional design.' },
+							{ name: 'Jumkhas 9', price: '₹119', image: 'Earrings/Jumkhas 9.jpeg', description: 'Vivid yellow stones and dangling beads finish these golden jhumkas.' },
+							{ name: 'Jumkhas 10', price: '₹79', image: 'Earrings/Jumkhas 10.jpeg', description: 'Colourful enamel-style accents bring a festive feel to these drops.' },
+							{ name: 'Jumkhas 11', price: '₹59', image: 'Earrings/Jumkhas 11.jpeg', description: 'Fine floral engraving adds detail to these silver-tone bell drops.' },
+							{ name: 'Jumkhas 12', price: '₹129', image: 'Earrings/Jumkhas 12.jpeg', description: 'Green and blush stone accents soften these gold-tone jhumkas.' },
+							{ name: 'Jumkhas 13', price: '₹119', image: 'Earrings/Jumkhas 13.jpeg', description: 'Yellow stones and petite gold beadwork give these drops a bright finish.' },
+							{ name: 'Jumkhas 14', price: '₹89', image: 'Earrings/Jumkhas 14.jpeg', description: 'Pale silver filigree forms an airy, detailed jhumka silhouette.' },
+							{ name: 'Jumkhas 15', price: '₹119', image: 'Earrings/Jumkhas 15.jpeg', description: 'Leafy green details pair with gold for a traditional look.' },
+							{ name: 'Jumkhas 16', price: '₹129', image: 'Earrings/Jumkhas 16.jpeg', description: 'Blue, green, and gold accents colour these ornate statement drops.' },
+							{ name: 'Jumkhas 17', price: '₹79', image: 'Earrings/Jumkhas 17.jpeg', description: 'A floral top and crystal-covered dome create a classic silver jhumka.' },
+							{ name: 'Jumkhas 18', price: '₹70', image: 'Earrings/Jumkhas 18.jpeg', description: 'Delicate silver beadwork shapes these ornate bell-style earrings.' },
+							{ name: 'Jumkhas 19', price: '₹69', image: 'Earring collection image.jpg', description: 'A traditional drop profile brings a graceful accent to festive looks.' },
+							{ name: 'Jumkhas 20', price: '₹350', image: 'Earring collection image.jpg', description: 'A statement jhumka style designed to stand out at special occasions.' },
+							{ name: 'Jumkhas 21', price: '₹39', image: 'Earrings/Jumkhas 21.jpeg', description: 'Black-and-silver jhumkas with a compact, polished rounded shape.' }
 						]
 					},
 					{
 						name: 'Korean',
 						image: 'Earrings/Korean 1.jpeg',
 						variants: [
-							{ name: 'Korean 1', price: '₹65', image: 'Earrings/Korean 1.jpeg' },
-							{ name: 'Korean 2', price: '₹65', image: 'Earrings/Korean 2.jpeg' },
-							{ name: 'Korean 3', price: '₹65', image: 'Earrings/Korean 4.jpeg' },
-							{ name: 'Korean 4', price: '₹65', image: 'Earrings/Korean 5.png' },
-							{ name: 'Korean 5', price: '₹65', image: 'Earrings/Korean 6.png' },
-							{ name: 'Korean 6', price: '₹65', image: 'Earrings/Korean 7.jpeg' },
-							{ name: 'Korean 7', price: '₹65', image: 'Earrings/Korean 8.jpeg' },
-							{ name: 'Korean 8', price: '₹65', image: 'Earrings/Korean 9.jpeg' },
-							{ name: 'Korean 9', price: '₹65', image: 'Earrings/Korean 10.jpeg' },
-							{ name: 'Korean 10', price: '₹65', image: 'Earrings/Korean 11.jpeg' },
-							{ name: 'Korean 11', price: '₹65', image: 'Earrings/Korean 12.jpeg' },
-							{ name: 'Korean 12', price: '₹65', image: 'Earrings/Korean 14.jpeg' },
-							{ name: 'Korean 13', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 14', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 15', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 16', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 17', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean 18', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Korean Pearl Drop Earrings', price: '₹99', image: 'Korean Pearl Drop Earrings 01.jpeg', images: ['Korean Pearl Drop Earrings 01.jpeg', 'Korean Pearl Drop Earrings 02.jpeg', 'Korean Pearl Drop Earrings 03.jpeg'], description: 'Korean-style pearl earrings with a delicate dangling pearl detail.' },
-							{ name: 'Korean Silver Bow Drop Earrings', price: '₹89', image: 'Korean Silver Bow Drop Earrings 02.jpeg', images: ['Korean Silver Bow Drop Earrings 02.jpeg', 'Korean Silver Bow Drop Earrings 01.jpeg'], description: 'Korean-style silver-tone bow earrings with a sparkling drop detail.' }
+							{ name: 'Korean 1', price: '₹65', image: 'Earrings/Korean 1.jpeg', description: 'A bright stud assortment mixes turquoise, pearl, and gold-tone details.' },
+							{ name: 'Korean 2', price: '₹65', image: 'Earrings/Korean 2.jpeg', description: 'Warm amber and black accents give this stud set a bold look.' },
+							{ name: 'Korean 3', price: '₹65', image: 'Earrings/Korean 4.jpeg', description: 'Black and pearl-tone studs offer a simple mix of everyday shapes.' },
+							{ name: 'Korean 4', price: '₹65', image: 'Earrings/Korean 5.png', description: 'Silver floral clusters finish with a soft pearl-look drop.' },
+							{ name: 'Korean 5', price: '₹65', image: 'Earrings/Korean 6.png', description: 'Pearl stud tops meet cascading gold-tone bead details.' },
+							{ name: 'Korean 6', price: '₹65', image: 'Earrings/Korean 7.jpeg', description: 'Tiny gold flowers finish with delicate pearl drops.' },
+							{ name: 'Korean 7', price: '₹65', image: 'Earrings/Korean 8.jpeg', description: 'A neutral mix of polished Korean-style studs in varied shapes.' },
+							{ name: 'Korean 8', price: '₹65', image: 'Earrings/Korean 9.jpeg', description: 'A graphic illustrated card presents this playful earring style.' },
+							{ name: 'Korean 9', price: '₹65', image: 'Earrings/Korean 10.jpeg', description: 'Dark and gold-tone studs create a versatile mix of small accents.' },
+							{ name: 'Korean 10', price: '₹65', image: 'Earrings/Korean 11.jpeg', description: 'An illustrated display gives this Korean-style pair a playful presentation.' },
+							{ name: 'Korean 11', price: '₹65', image: 'Earrings/Korean 12.jpeg', description: 'Silver-tone drops with pearl details add a delicate finish.' },
+							{ name: 'Korean 12', price: '₹65', image: 'Earrings/Korean 14.jpeg', description: 'Blush, pearl, and gold accents make this stud selection easy to mix.' },
+							{ name: 'Korean 13', price: '₹350', image: 'Earring collection image.jpg', description: 'A clean Korean-inspired earring style for an understated finish.' },
+							{ name: 'Korean 14', price: '₹350', image: 'Earring collection image.jpg', description: 'Korean 14 adds a simple accent to both casual and dressed-up looks.' },
+							{ name: 'Korean 15', price: '₹350', image: 'Earring collection image.jpg', description: 'A polished Korean-style option that pairs easily with everyday outfits.' },
+							{ name: 'Korean 16', price: '₹350', image: 'Earring collection image.jpg', description: 'Korean 16 offers a neat finishing touch with a modern feel.' },
+							{ name: 'Korean 17', price: '₹350', image: 'Earring collection image.jpg', description: 'A versatile Korean-inspired design for a softly finished look.' },
+							{ name: 'Korean 18', price: '₹350', image: 'Earring collection image.jpg', description: 'Korean 18 brings a subtle accent to simple, layered styling.' },
+							{ name: 'Korean Pearl Drop Earrings', price: '₹99', image: 'Korean Pearl Drop Earrings 01.jpeg', images: ['Korean Pearl Drop Earrings 01.jpeg', 'Korean Pearl Drop Earrings 02.jpeg'], description: 'Korean-style pearl earrings with a delicate dangling pearl detail.' },
+							{ name: 'Korean Silver Bow Drop Earrings', price: '₹89', image: 'Korean Silver Bow Drop Earrings 02.jpeg', images: ['Korean Silver Bow Drop Earrings 02.jpeg', 'Korean Silver Bow Drop Earrings 01.jpeg'], description: 'Korean-style silver-tone bow earrings with a sparkling drop detail.' },
+							{ name: 'Korean Crystal Pearl Drop Earrings', price: '₹89', image: 'Korean Pearl Crystal Drop Earrings.jpeg', description: 'Gold-tone Korean-style earrings with a crystal stud and a pearl teardrop.' },
+							{ name: 'Korean Silver Leaf Pearl Drop Earrings', price: '₹79', image: 'Korean Silver Leaf Pearl Earrings.jpeg', description: 'Silver-tone Korean-style earrings with sparkling leaf details and dangling pearls.' },
+							{ name: 'Korean Mixed Earring Set', price: '₹75', image: 'Korean Mixed Style Earrings.jpeg', description: 'A mixed set of Korean-style earrings with pearl, heart, and crystal accents.' }
 						]
 					},
 					{
 						name: 'Combos',
 						image: 'Earring collection image.jpg',
 						variants: [
-							{ name: 'Combos 1', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 2', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 3', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 4', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 5', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 6', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 7', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 8', price: '₹70', image: 'Earrings/Combos 8.jpeg' },
-							{ name: 'Combos 9', price: '₹70', image: 'Earrings/Combos 9.jpeg' },
-							{ name: 'Combos 10', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 11', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 12', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 13', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 14', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 15', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 16', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 17', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 18', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 19', price: '₹350', image: 'Earring collection image.jpg' },
-							{ name: 'Combos 20', price: '₹350', image: 'Earring collection image.jpg' }
+							{ name: 'Combos 1', price: '₹350', image: 'Earring collection image.jpg', description: 'A coordinated earring selection chosen for easy everyday styling.' },
+							{ name: 'Combos 2', price: '₹350', image: 'Earring collection image.jpg', description: 'A mixed pairing brings variety to your accessory rotation.' },
+							{ name: 'Combos 3', price: '₹350', image: 'Earring collection image.jpg', description: 'Complementary earrings create a polished, ready-to-wear finish.' },
+							{ name: 'Combos 4', price: '₹350', image: 'Earring collection image.jpg', description: 'An assorted earring selection made for mixing and matching.' },
+							{ name: 'Combos 5', price: '₹350', image: 'Earring collection image.jpg', description: 'A curated pairing adds a simple finishing touch to your look.' },
+							{ name: 'Combos 6', price: '₹350', image: 'Earring collection image.jpg', description: 'A versatile earring combo to coordinate with daily outfits.' },
+							{ name: 'Combos 7', price: '₹350', image: 'Earring collection image.jpg', description: 'A compact selection of earrings with an easy-to-style mix.' },
+							{ name: 'Combos 8', price: '₹70', image: 'Earrings/Combos 8.jpeg', description: 'A set of petite earrings arranged on a neat backing card.' },
+							{ name: 'Combos 9', price: '₹70', image: 'Earrings/Combos 9.jpeg', description: 'Floral-themed earrings bring bright decorative detail to this combo.' },
+							{ name: 'Combos 10', price: '₹350', image: 'Earring collection image.jpg', description: 'A decorative pairing for adding a little colour to everyday styling.' },
+							{ name: 'Combos 11', price: '₹350', image: 'Earring collection image.jpg', description: 'A mixed set of earring designs in one easy combination.' },
+							{ name: 'Combos 12', price: '₹350', image: 'Earring collection image.jpg', description: 'Complementary styles make this combo simple to wear together.' },
+							{ name: 'Combos 13', price: '₹350', image: 'Earring collection image.jpg', description: 'A varied earring selection for changing up your usual look.' },
+							{ name: 'Combos 14', price: '₹350', image: 'Earring collection image.jpg', description: 'An earring duo with coordinated details for an effortless finish.' },
+							{ name: 'Combos 15', price: '₹350', image: 'Earring collection image.jpg', description: 'A curated combo adds a fresh accent to daily outfits.' },
+							{ name: 'Combos 16', price: '₹350', image: 'Earring collection image.jpg', description: 'A multi-style earring set gives you options to mix and match.' },
+							{ name: 'Combos 17', price: '₹350', image: 'Earring collection image.jpg', description: 'A balanced earring combination suits a range of everyday looks.' },
+							{ name: 'Combos 18', price: '₹350', image: 'Earring collection image.jpg', description: 'An assorted earring combo with a polished, coordinated feel.' },
+							{ name: 'Combos 19', price: '₹350', image: 'Earring collection image.jpg', description: 'A versatile selection of earrings in one convenient pairing.' },
+							{ name: 'Combos 20', price: '₹350', image: 'Earring collection image.jpg', description: 'A curated assortment lets you switch up your earring look.' }
 						]
 					}
 				]
@@ -461,26 +469,26 @@
 				description: 'A lightweight handmade bracelet with a refined resin detail, designed to add a little colour to your everyday stack.',
 				details: ['Lightweight bracelet for everyday styling', 'Colourful resin detail adds a subtle accent', 'Keep away from harsh chemicals and moisture'],
 				variants: [
-					{ name: 'Lunova Bracelet Design 01', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 01. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 02', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 02. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 03', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 03. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 04', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 04. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 05', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 05. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 06', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 06. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 07', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 07. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 08', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 08. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 09', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 09. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 10', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 10. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 11', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 11. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 12', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 12. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 13', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 13. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 14', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 14. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 15', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 15. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 16', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 16. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 17', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 17. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 18', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 18. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 19', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 19. Replace with its resin colour, shape, bracelet style, and finish.' },
-					{ name: 'Lunova Bracelet Design 20', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Placeholder bracelet design 20. Replace with its resin colour, shape, bracelet style, and finish.' }
+					{ name: 'Lunova Bracelet Design 01', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Pressed flowers sit in a deep green resin centre with a gold-tone edge.' },
+					{ name: 'Lunova Bracelet Design 02', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A dark resin face frames natural blooms on this gold-tone bracelet.' },
+					{ name: 'Lunova Bracelet Design 03', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A botanical resin detail gives this bracelet a distinctive focal point.' },
+					{ name: 'Lunova Bracelet Design 04', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Gold-tone links meet a smooth resin charm with preserved flowers.' },
+					{ name: 'Lunova Bracelet Design 05', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Pressed greenery adds a natural note to this polished bracelet.' },
+					{ name: 'Lunova Bracelet Design 06', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A green resin medallion brings colour and floral detail to the wrist.' },
+					{ name: 'Lunova Bracelet Design 07', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Natural flower fragments give this resin bracelet a one-of-a-kind look.' },
+					{ name: 'Lunova Bracelet Design 08', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A gold-tone bracelet finished with a glossy botanical resin centre.' },
+					{ name: 'Lunova Bracelet Design 09', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A dark resin setting makes the preserved floral detail stand out.' },
+					{ name: 'Lunova Bracelet Design 10', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Pressed white blooms add a soft contrast against deep green resin.' },
+					{ name: 'Lunova Bracelet Design 11', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A polished gold-tone edge neatly frames the floral resin accent.' },
+					{ name: 'Lunova Bracelet Design 12', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'This bracelet pairs a simple chain with a preserved-flower centre.' },
+					{ name: 'Lunova Bracelet Design 13', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A botanical resin detail adds a subtle statement to this bracelet.' },
+					{ name: 'Lunova Bracelet Design 14', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Green and black tones give the pressed-flower charm a rich finish.' },
+					{ name: 'Lunova Bracelet Design 15', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A delicate chain carries a round resin charm with natural blooms.' },
+					{ name: 'Lunova Bracelet Design 16', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A floral centre brings a handmade touch to the gold-tone links.' },
+					{ name: 'Lunova Bracelet Design 17', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'Glossy resin preserves the botanical detail in a neat round setting.' },
+					{ name: 'Lunova Bracelet Design 18', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A muted green resin accent pairs with a warm metallic finish.' },
+					{ name: 'Lunova Bracelet Design 19', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A pressed-flower focal detail gives this chain bracelet its character.' },
+					{ name: 'Lunova Bracelet Design 20', price: '₹300', image: 'Resin bracelet front image.jpg', description: 'A botanical charm and gold-tone chain make a graceful everyday piece.' }
 				]
 			},
 			'signature-bracelet': {
@@ -501,37 +509,38 @@
 				{ name: 'Blue Paw', price: '₹180', images: ['Paw Blue.jpeg', 'Paw Blue L.jpeg', 'Paw Keys.jpeg'], description: 'A blue paw-shaped resin keychain with a bright colour accent and coordinating details.' },
 				{ name: 'Yellow Paw', price: '₹180', images: ['Yellow Paw.jpeg', 'Yellow Paw L.jpeg', 'Paw Keys.jpeg'], description: 'A sunny yellow paw-shaped resin keychain that is easy to spot on your keys or bag.' },
 				{ name: 'Yellow Paw 2', price: '₹180', images: ['Yellow Paw 2.jpeg', 'Yellow Paw 2L.jpeg', 'Paw Keys.jpeg'], description: 'A second yellow paw design with its own resin pattern and cheerful finish.' },
-				{ name: 'Keychain 01', price: '₹25', images: ['Keychain (1).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 02', price: '₹25', images: ['Keychain (2).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 03', price: '₹50', images: ['Keychain (4).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 04 With Light', price: '₹60', images: ['Keychain (3).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 05', price: '₹50', images: ['Keychain (5).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 06', price: '₹50', images: ['Keychain (6).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 07', price: '₹99', images: ['Keychain (7).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 08', price: '₹99', images: ['Keychain (8).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 09', price: '₹99', images: ['Keychain (9).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 10', price: '₹99', images: ['Keychain (10).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 11', price: '₹99', images: ['Keychain (11).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 12', price: '₹99', images: ['Keychain (12).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 13', price: '₹99', images: ['Keychain (13).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 14', price: '₹45', images: ['Keychain (14).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 15', price: '₹45', images: ['Keychain (15).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 16', price: '₹99', images: ['Keychain (16).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 17', price: '₹99', images: ['Keychain (1).png'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 18', price: '₹69', images: ['Keychain (17).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 19', price: '₹69', images: ['Keychain (2).png'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 20', price: '₹45', images: ['Keychain (18).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 21', price: '₹89', images: ['Keychain (19).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 22', price: '₹59', images: ['Keychain (20).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 23', price: '₹89', images: ['Keychain (21).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 24', price: '₹99', images: ['Keychain (22).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 25', price: '₹99', images: ['Keychain (23).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 26', price: '₹99', images: ['Keychain (24).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 27', price: '₹89', images: ['Keychain (25).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 28', price: '₹00', images: ['Keychain (26).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 29', price: '₹00', images: ['Keychain (27).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 30', price: '₹00', images: ['Keychain (28).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' },
-				{ name: 'Keychain 31', price: '₹00', images: ['Keychain (29).jpeg'], description: 'Add a touch of charm to your everyday essentials with our unique keychains. Designed to be stylish, practical, and easy to carry, they’re the perfect little accessory for your keys, bags, or backpacks.' }
+				{ name: 'Keychain 01', price: '₹25', images: ['Keychain (1).jpeg'], description: 'Pastel beads and a bright blue tassel give this keychain a playful finish.' },
+				{ name: 'Keychain 02', price: '₹25', images: ['Keychain (2).jpeg'], description: 'A cluster of pink character charms adds a cheerful touch to keys or bags.' },
+				{ name: 'Keychain 03', price: '₹50', images: ['Keychain (4).jpeg'], description: 'Mini character figures in varied colours make this a fun collectible charm.' },
+				{ name: 'Keychain 04 With Light', price: '₹60', images: ['Keychain (3).jpeg'], description: 'A light-up character keychain brings a little extra fun to your keys.' },
+				{ name: 'Keychain 05', price: '₹50', images: ['Keychain (5).jpeg'], description: 'Fluffy pom-pom charms in vivid colours brighten a keyring or bag.' },
+				{ name: 'Keychain 06', price: '₹50', images: ['Keychain (6).jpeg'], description: 'Two mini character figures with bold straps add colour to everyday keys.' },
+				{ name: 'Keychain 07', price: '₹99', images: ['Keychain (7).jpeg'], description: 'A mini character figure hangs from a bright pink strap.' },
+				{ name: 'Keychain 08', price: '₹99', images: ['Keychain (8).jpeg'], description: 'A yellow strap and cheerful figure make this keychain easy to spot.' },
+				{ name: 'Keychain 09', price: '₹99', images: ['Keychain (9).jpeg'], description: 'A cool-toned character figure comes with a vivid blue strap.' },
+				{ name: 'Keychain 10', price: '₹99', images: ['Keychain (10).jpeg'], description: 'A small character charm on an orange strap adds a bright accent.' },
+				{ name: 'Keychain 11', price: '₹99', images: ['Keychain (11).jpeg'], description: 'A yellow-haired mini figure stands out against its purple strap.' },
+				{ name: 'Keychain 12', price: '₹99', images: ['Keychain (12).jpeg'], description: 'A bespectacled character charm is paired with a blue strap.' },
+				{ name: 'Keychain 13', price: '₹99', images: ['Keychain (13).jpeg'], description: 'A compact character figure with a blue loop is ready for daily carry.' },
+				{ name: 'Keychain 14', price: '₹45', images: ['Keychain (14).jpeg'], description: 'Clear blue mini bottle charms make a refreshing little key accessory.' },
+				{ name: 'Keychain 15', price: '₹45', images: ['Keychain (15).jpeg'], description: 'Tiny drink-bottle charms in bright colours bring a playful pop.' },
+				{ name: 'Keychain 16', price: '₹99', images: ['Keychain (16).jpeg'], description: 'Red medallion charms with silver-tone rings create a bold keyring.' },
+				{ name: 'Keychain 17', price: '₹99', images: ['Keychain (1).png'], description: 'A sculpted silver-tone novelty charm has a polished, tactile finish.' },
+				{ name: 'Keychain 18', price: '₹69', images: ['Keychain (17).jpeg'], description: 'A slim red-and-silver charm adds a neat accent to your keys.' },
+				{ name: 'Keychain 19', price: '₹69', images: ['Keychain (2).png'], description: 'An antique-silver skull charm features detailed sculpted lines.' },
+				{ name: 'Keychain 20', price: '₹45', images: ['Keychain (18).jpeg'], description: 'A simple silver-tone ring charm keeps the look clean and minimal.' },
+				{ name: 'Keychain 21', price: '₹89', images: ['Keychain (19).jpeg'], description: 'A blue enamel cross with silver-tone edging makes a striking key charm.' },
+				{ name: 'Keychain 22', price: '₹59', images: ['Keychain (20).jpeg'], description: 'Red and blue star medallions bring a graphic pop to this keyring.' },
+				{ name: 'Keychain 23', price: '₹89', images: ['Keychain (21).jpeg'], description: 'A handful of colourful character charms creates a lively bag accent.' },
+				{ name: 'Keychain 24', price: '₹99', images: ['Keychain (22).jpeg'], description: 'Yellow-and-black shield charms add a bold graphic look to your keys.' },
+				{ name: 'Keychain 25', price: '₹99', images: ['Keychain (23).jpeg'], description: 'A green-outfit character figure hangs from a bright blue strap.' },
+				{ name: 'Keychain 26', price: '₹99', images: ['Keychain (24).jpeg'], description: 'A yellow-and-black character emblem gives this keychain a bold look.' },
+				{ name: 'Keychain 27', price: '₹89', images: ['Keychain (25).jpeg'], description: 'A small character figure in green adds a playful touch to a bag.' },
+				{ name: 'Keychain 28', price: '₹00', images: ['Keychain (26).jpeg'], description: 'A compact charm to add a playful accent to your everyday keys.' },
+				{ name: 'Keychain 29', price: '₹00', images: ['Keychain (27).jpeg'], description: 'A neat bag charm that keeps everyday keys easy to spot.' },
+				{ name: 'Keychain 30', price: '₹00', images: ['Keychain (28).jpeg'], description: 'A lightweight key accessory for personalising your daily essentials.' },
+				{ name: 'Keychain 31', price: '₹00', images: ['Keychain (29).jpeg'], description: 'A simple charm finishes a key set or adds detail to a handbag.' },
+				{ name: 'Pastel Beaded Keychain Set', price: '₹55', image: 'Multicolor Beaded Keychains.jpeg', images: ['Multicolor Beaded Keychains.jpeg'], description: 'A colourful assortment of beaded keychains for keys or bags.' }
 			] },
 			'car-frame': {
 				name: 'Wall Art & 3D Customized Frames',
@@ -544,37 +553,37 @@
 						name: 'Emerald Racer - 4×6 inch frame',
 						price: '₹249',
 						image: 'Green.png',
-						description: 'Bold, clean, and built for racing style. The Emerald Racer features a vibrant green miniature race car with sporty white detailing, displayed against a contrasting green-and-black racing backdrop. Perfect for adding an automotive touch to a desk setup, room, office, or car-themed collection.'
+						description: 'A green race-car miniature on a matching racing backdrop, framed for display.'
 					},
 					{
 						name: 'Blaze Racer - 4×6 inch frame',
 						price: '₹249',
 						image: 'Orange Blue.png',
-						description: 'Bring racing energy to your space with the Blaze Racer. Featuring an eye-catching orange-and-blue miniature race car on a coordinating racing-inspired background, this framed display makes a distinctive décor piece for automotive enthusiasts and collectors.'
+						description: 'Orange and blue racing colours set off this miniature car display.'
 					},
 					{
 						name: 'Crimson Viper - 4×6 inch frame',
 						price: '₹249',
 						image: 'Green Red.png',
-						description: 'Turn your wall into a racetrack with the Crimson Viper. Featuring a striking red, green, and white racing design, this miniature car is mounted on a bold track-inspired display inside a black frame. A standout décor piece for car enthusiasts, racing fans, workspaces, gaming rooms, or gifting.'
+						description: 'A bold red-and-green miniature car in a track-inspired black frame.'
 					},
 					{
 						name: 'No. 37 Fire Racer - 4×6 inch frame',
 						price: '₹249',
 						image: 'Red yellow.jpg',
-						description: 'Bring the heat to your collection. Featuring a vibrant red-and-yellow No. 37 race car against a black backdrop with flame and checkered-flag details, this framed miniature captures pure racing energy. An eye-catching addition to any car-themed space or collection.'
+						description: 'A red-and-yellow No. 37 miniature with flame and checkered-flag details.'
 					},
 					{
 						name: 'No. 99 Blue Racer - 4×6 inch frame',
 						price: '₹249',
 						image: 'Blue White.jpg',
-						description: 'Cool colors, racing attitude. Featuring a blue-and-white No. 99 miniature race car displayed on a coordinated blue racing-inspired background, this framed piece delivers a clean, sporty look. Perfect for automotive enthusiasts, collectors, room décor, or gifting.'
+						description: 'A blue-and-white No. 99 race car on a coordinated racing backdrop.'
 					},
 					{
 						name: 'Red Rugged SUV - 5×8 inch frame',
 						price: '₹349',
 						image: 'Red Jeep.jpg',
-						description: 'Built for the bold. This striking red miniature SUV is presented in a rugged, automotive-inspired display frame that gives it a strong road-ready presence. A distinctive décor piece for car lovers, collectors, desks, gaming setups, or gifting.'
+						description: 'A red miniature SUV in a rugged display frame for car lovers.'
 					},
 					{ name: 'Beserk 3D animation - A4 Size', price: '₹550', image: 'Beserk 3D Animation 02.png', images: ['Beserk 3D Animation 02.png', 'Beserk 3D Animation 01.png'], description: 'A red-and-black warrior silhouette 3D frame inspired by a dramatic moonlit display.' },
 					{ name: 'Goku Symbol - Dragon Ball Z', price: '₹850', image: 'Goku Symbol Dragon Ball Z 01.png', images: ['Goku Symbol Dragon Ball Z 01.png', 'Goku Symbol Dragon Ball Z 02.png', 'Goku Symbol Dragon Ball Z 03.png'], description: 'A customized Goku symbol frame inspired by Dragon Ball Z, featuring a bold red-and-black display.' },
@@ -584,12 +593,12 @@
 					{ name: 'Demon Slayer Corps Symbol - Demon Slayer', price: '₹750', image: 'Demon Slayer Corps 01.png', images: ['Demon Slayer Corps 01.png', 'Demon Slayer Corps 02.png'], description: 'A customized Demon Slayer Corps symbol frame inspired by Demon Slayer, available in an A4 size.' },
 					{ name: 'Konoha Symbol - Naruto', price: '₹650', image: 'Konoha Symbol Naruto 01.png', images: ['Konoha Symbol Naruto 01.png', 'Konoha Symbol Naruto 02.png', 'Konoha Symbol Naruto 03.png'], description: 'A customized Konoha symbol frame inspired by Naruto, available in an A4 size.' },
 					{ name: 'Akatsuki Cloud - Naruto', price: '₹550', image: 'Akatsuki Cloud Naruto 01.png', images: ['Akatsuki Cloud Naruto 01.png', 'Akatsuki Cloud Naruto 02.png', 'Akatsuki Cloud Naruto 03.png'], description: 'A customized Akatsuki Cloud frame inspired by Naruto, available in an A4 size.' },
-					{ name: 'Car Frame Design 16', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Placeholder car-frame design 16. Replace with the vehicle model, frame colours, and display dimensions.' },
-					{ name: 'Car Frame Design 17', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Placeholder car-frame design 17. Replace with the vehicle model, frame colours, and display dimensions.' },
-					{ name: 'Car Frame Design 18', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Placeholder car-frame design 18. Replace with the vehicle model, frame colours, and display dimensions.' },
-					{ name: 'Car Frame Design 19', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Placeholder car-frame design 19. Replace with the vehicle model, frame colours, and display dimensions.' },
-					{ name: 'Car Frame Design 20', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Placeholder car-frame design 20. Replace with the vehicle model, frame colours, and display dimensions.' },
-					{ name: 'Car Frame Design 21', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Placeholder car-frame design 20. Replace with the vehicle model, frame colours, and display dimensions.' }
+					{ name: 'Car Frame Design 16', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'A blue Ravenger miniature takes centre stage in a bold racing-themed display frame.' },
+					{ name: 'Car Frame Design 17', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Showcase a blue Ravenger car in this compact, motorsport-inspired framed display.' },
+					{ name: 'Car Frame Design 18', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'A framed display featuring a blue Ravenger model against a vivid racing backdrop.' },
+					{ name: 'Car Frame Design 19', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Bright blue racing graphics highlight the Ravenger miniature in this framed piece.' },
+					{ name: 'Car Frame Design 20', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Car Frame Design 20 is a customized display concept; vehicle details will follow.' },
+					{ name: 'Car Frame Design 21', price: '₹550', image: 'car-frame-ravenger.jpg', description: 'Car Frame Design 21 is a customized display concept with model details to come.' }
 				]
 			},
 			'home-accessory': { name: 'Home Little Accessory', price: '₹199', image: 'Mini Door Bell.jpeg', description: 'Small decorative accents for home and car interiors, chosen to bring personality to everyday spaces.', details: ['Compact decorative accent for a home or car', 'Designed to add character to a small space', 'Dust gently with a soft, dry cloth'], variants: [
@@ -603,32 +612,40 @@
 				price: '₹30',
 				image: 'hair-accessory-preview.svg',
 				description: 'Explore a collection of everyday hair accessories. Select a design to see its image, price, and description.',
-				details: ['Choose from 23 individual designs', 'Select a design to view its image and price'],
+				details: ['Choose from 32 individual designs', 'Select a design to view its image and price'],
 				variants: [
-					{ name: 'Hair Accessory Design 01', price: '₹30', image: 'hair-accessory-preview.svg', description: 'Design 01 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 02', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 02 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 03', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 03 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 04', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 04 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 05', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 05 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 06', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 06 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 07', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 07 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 08', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 08 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 09', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 09 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 10', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 10 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 11', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 11 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 12', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 12 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 13', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 13 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 14', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 14 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 15', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 15 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 16', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 16 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 17', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 17 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 18', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 18 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 19', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 19 placeholder. Replace with the actual product photo, price, and description.' },
-					{ name: 'Hair Accessory Design 20', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 20 placeholder. Replace with the actual product photo, price, and description.' },
+					{ name: 'Hair Accessory Design 01', price: '₹30', image: 'hair-accessory-preview.svg', description: 'Design 01 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 02', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 02 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 03', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 03 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 04', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 04 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 05', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 05 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 06', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 06 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 07', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 07 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 08', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 08 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 09', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 09 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 10', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 10 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 11', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 11 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 12', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 12 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 13', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 13 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 14', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 14 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 15', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 15 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 16', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 16 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 17', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 17 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 18', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 18 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 19', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 19 is awaiting its product photo and item details.' },
+					{ name: 'Hair Accessory Design 20', price: '₹99', image: 'hair-accessory-preview.svg', description: 'Design 20 is awaiting its product photo and item details.' },
 					{ name: 'Hair Accessory Design 21', price: '₹30', image: 'Hair Accessory Design 21.jpeg', description: 'A set of small pastel claw clips in soft neutral and pink shades.' },
 					{ name: 'Hair Accessory Design 22', price: '₹30', image: 'Hair Accessory Design 22.jpeg', description: 'A colourful assortment of mini claw clips in pastel shades.' },
 					{ name: 'Hair Accessory Design 23', price: '₹30', image: 'Hair Accessory Design 23.jpeg', description: 'A set of mini butterfly-shaped claw clips in soft pastel colours.' },
-					{ name: 'Pastel Flower Claw Clips', price: '₹35', image: 'Pastel Flower Claw Clips.jpeg', description: 'Pastel flower-shaped claw clips. Price is ₹35 per piece.' }
+					{ name: 'Pastel Flower Claw Clips', price: '₹35', image: 'Pastel Flower Claw Clips.jpeg', description: 'Pastel flower-shaped claw clips. Price is ₹35 per piece.' },
+					{ name: 'Brown Beaded Hair Sticks', price: '₹99', image: 'Hair Stick Brown Wood Drop.jpeg', description: 'A pair of brown hair sticks decorated with wooden beads and drop charms.' },
+					{ name: 'Black Horn Charm Hair Sticks', price: '₹99', image: 'Hair Stick Black Horn Drop.jpeg', description: 'A pair of black hair sticks with dark dangling charm details.' },
+					{ name: 'Amber Ring Hair Sticks', price: '₹99', image: 'Hair Stick Amber Ring.jpeg', description: 'A pair of brown hair sticks with amber-tone ring charms.' },
+					{ name: 'Black Flower Disc Hair Sticks 01', price: '₹99', image: 'Hair Stick Black Flower Disc 01.jpeg', description: 'A pair of black hair sticks decorated with flower and disc charms.' },
+					{ name: 'Amber Heart Hair Sticks', price: '₹99', image: 'Hair Stick Amber Heart.jpeg', description: 'A pair of brown hair sticks with amber-tone heart charms.' },
+					{ name: 'Black Flower Disc Hair Sticks 02', price: '₹99', image: 'Hair Stick Black Flower Disc 02.jpeg', description: 'A pair of black hair sticks with floral and round drop details.' },
+					{ name: 'Brown Heart Hair Sticks', price: '₹99', image: 'Hair Stick Heart Drop.jpeg', description: 'A pair of brown hair sticks decorated with heart-shaped drops.' },
+					{ name: 'Pastel Star Heart Hair Clips', price: '₹75', image: 'Pastel Star Heart Hair Clips.jpeg', description: 'Pastel star, heart, and pearl-look hair clips.' }
 				]
 			},
 			'boys-earrings': {
@@ -648,7 +665,10 @@
 					{ name: "Men's Silver Kada", price: '₹180', image: 'Mens Silver Bangle 01.jpeg', images: ['Mens Silver Bangle 01.jpeg', 'Mens Silver Bangle 02.jpeg', 'Mens Silver Bangle 03.jpeg'], description: 'A polished silver-tone bangle with a slim, classic profile.' },
 					{ name: "Men's Silver Kada - Size 2x12", price: '₹180', image: 'Mens Silver Kada Size 2x12 01.jpeg', images: ['Mens Silver Kada Size 2x12 01.jpeg', 'Mens Silver Kada Size 2x12 02.jpeg', 'Mens Silver Kada Size 2x12 03.jpeg'], description: 'A polished silver-tone kada in size 2x12, shown from three angles.' },
 					{ name: "Men's Silver Kada - Design 02", price: '₹120', image: 'Mens Silver Kada Design 02.jpeg', description: 'A slim, polished silver-tone kada with a smooth rounded profile.' },
-					{ name: "Men's Stainless Steel Kadukkan", price: '₹99', image: 'Mens Stainless Steel Kadukkan 01.jpeg', images: ['Mens Stainless Steel Kadukkan 01.jpeg', 'Mens Stainless Steel Kadukkan 02.jpeg', 'Mens Stainless Steel Kadukkan 03.jpeg'], description: 'Silver-tone stainless-steel kadukkan earrings, shown in three views.' }
+					{ name: "Men's Stainless Steel Kadukkan", price: '₹99', image: 'Mens Stainless Steel Kadukkan 01.jpeg', images: ['Mens Stainless Steel Kadukkan 01.jpeg', 'Mens Stainless Steel Kadukkan 02.jpeg', 'Mens Stainless Steel Kadukkan 03.jpeg'], description: 'Silver-tone stainless-steel kadukkan earrings, shown in three views.' },
+					{ name: "Men's Silver Barbell Piercing", price: '₹65', image: 'Mens Silver Barbell Piercing.jpeg', description: 'A polished silver-tone barbell piercing.' },
+					{ name: "Men's Black Braided Bracelet", price: '₹89', image: 'Mens Black Braided Bracelet.jpeg', description: 'A black braided bracelet with antique brass-tone fittings.' },
+					{ name: "Men's Stone Bead Bracelet Set - 3 Pieces", price: '₹249', unitLabel: 'set', image: 'Mens Stone Bead Bracelet 01.jpeg', images: ['Mens Stone Bead Bracelet 01.jpeg', 'Mens Stone Bead Bracelet 02.jpeg', 'Mens Stone Bead Bracelet 03.jpeg'], description: 'A three-piece black stone bead bracelet set with a decorative feather accent. Price is for the complete set.' }
 				]
 			},
 			'bracelet-chain': {
@@ -658,36 +678,36 @@
 				description: 'A decorative hand harness that pairs a bracelet with a connecting chain and ring for a distinctive jewellery accent.',
 				details: ['Bracelet and ring linked with a decorative chain', 'Designed to sit across the hand', 'Check fit and adjust gently before wearing'],
 				variants: [
-					{ name: 'Hand Charm Design 01', price: '₹30', image: 'Hand Charms (1).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 02', price: '₹30', image: 'Hand Charms (2).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 03', price: '₹30', image: 'Hand Charms (3).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 04', price: '₹30', image: 'Hand Charms (4).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 05', price: '₹40', image: 'Hand Charms (5).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 06', price: '₹40', image: 'Hand Charms (6).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 07', price: '₹40', image: 'Hand Charms (7).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 08', price: '₹40', image: 'Hand Charms (8).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 09', price: '₹40', image: 'Hand Charms (9).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 10', price: '₹50', image: 'Hand Charms (10).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 11', price: '₹50', image: 'Hand Charms (11).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 12', price: '₹50', image: 'Hand Charms (12).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 13', price: '₹50', image: 'Hand Charms (13).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 14', price: '₹50', image: 'Hand Charms (14).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 15', price: '₹50', image: 'Hand Charms (15).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 16', price: '₹50', image: 'Hand Charms (16).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 17', price: '₹50', image: 'Hand Charms (17).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 18', price: '₹50', image: 'Hand Charms (18).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 19', price: '₹50', image: 'Hand Charms (19).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 20', price: '₹50', image: 'Hand Charms (20).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 21', price: '₹60', image: 'Hand Charms (21).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 22', price: '₹60', image: 'Hand Charms (22).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 23', price: '₹60', image: 'Hand Charms (23).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 24', price: '₹60', image: 'Hand Charms (24).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 25', price: '₹60', image: 'Hand Charms (25).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 26', price: '₹60', image: 'Hand Charms (26).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 27', price: '₹60', image: 'Hand Charms (27).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 28', price: '₹60', image: 'Hand Charms (28).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 29', price: '₹60', image: 'Hand Charms (29).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' },
-					{ name: 'Hand Charm Design 30', price: '₹60', image: 'Hand Charms (30).jpeg', description: 'Small in size, special in detail. This beautifully designed hand charm adds a distinctive touch to bracelets, chains, keychains, and your own creative pieces.' }
+					{ name: 'Hand Charm Design 01', price: '₹30', image: 'Hand Charms (1).jpeg', description: 'A slim silver-tone chain bracelet with pale beads and one delicate accent charm.' },
+					{ name: 'Hand Charm Design 02', price: '₹30', image: 'Hand Charms (2).jpeg', description: 'Soft pink and white beads give this bracelet a gentle pastel look.' },
+					{ name: 'Hand Charm Design 03', price: '₹30', image: 'Hand Charms (3).jpeg', description: 'A fine silver chain and rosy beads create a light layered finish.' },
+					{ name: 'Hand Charm Design 04', price: '₹30', image: 'Hand Charms (4).jpeg', description: 'Tiny white beads and subtle metallic details keep this style understated.' },
+					{ name: 'Hand Charm Design 05', price: '₹40', image: 'Hand Charms (5).jpeg', description: 'A sky-blue beaded bracelet with a single dangling accent.' },
+					{ name: 'Hand Charm Design 06', price: '₹40', image: 'Hand Charms (6).jpeg', description: 'Mint-green beads add a fresh touch to this charm bracelet.' },
+					{ name: 'Hand Charm Design 07', price: '₹40', image: 'Hand Charms (7).jpeg', description: 'Lavender beads and a violet charm give this design a soft finish.' },
+					{ name: 'Hand Charm Design 08', price: '₹40', image: 'Hand Charms (8).jpeg', description: 'A blue-bead bracelet accented with small silver-tone charms.' },
+					{ name: 'Hand Charm Design 09', price: '₹40', image: 'Hand Charms (9).jpeg', description: 'Blush-pink beads create a simple, delicate bracelet style.' },
+					{ name: 'Hand Charm Design 10', price: '₹50', image: 'Hand Charms (10).jpeg', description: 'Pastel beads in mixed colours bring a playful look to the wrist.' },
+					{ name: 'Hand Charm Design 11', price: '₹50', image: 'Hand Charms (11).jpeg', description: 'A mixed pastel bracelet finished with cheerful little charms.' },
+					{ name: 'Hand Charm Design 12', price: '₹50', image: 'Hand Charms (12).jpeg', description: 'Blue beads and small golden accents make this design easy to style.' },
+					{ name: 'Hand Charm Design 13', price: '₹50', image: 'Hand Charms (13).jpeg', description: 'Lavender and pearl-tone beads form a delicate colour mix.' },
+					{ name: 'Hand Charm Design 14', price: '₹50', image: 'Hand Charms (14).jpeg', description: 'Soft pink beads with a violet accent create a gentle contrast.' },
+					{ name: 'Hand Charm Design 15', price: '₹50', image: 'Hand Charms (15).jpeg', description: 'Cool blue beads pair with a delicate hanging charm.' },
+					{ name: 'Hand Charm Design 16', price: '₹50', image: 'Hand Charms (16).jpeg', description: 'Pale blue and white beads lend this bracelet a calm, polished look.' },
+					{ name: 'Hand Charm Design 17', price: '₹50', image: 'Hand Charms (17).jpeg', description: 'Soft rainbow beads and gold-tone charms offer a playful finish.' },
+					{ name: 'Hand Charm Design 18', price: '₹50', image: 'Hand Charms (18).jpeg', description: 'Pink beads and a pearl-tone drop create a sweet little accent.' },
+					{ name: 'Hand Charm Design 19', price: '₹50', image: 'Hand Charms (19).jpeg', description: 'Sage-green beads bring a gentle colour to this charm bracelet.' },
+					{ name: 'Hand Charm Design 20', price: '₹50', image: 'Hand Charms (20).jpeg', description: 'Deep blue beads and a silver-tone drop keep the look simple.' },
+					{ name: 'Hand Charm Design 21', price: '₹60', image: 'Hand Charms (21).jpeg', description: 'Bright mixed beads and tiny flower charms add joyful colour.' },
+					{ name: 'Hand Charm Design 22', price: '₹60', image: 'Hand Charms (22).jpeg', description: 'White beads with star accents bring a subtle sparkle.' },
+					{ name: 'Hand Charm Design 23', price: '₹60', image: 'Hand Charms (23).jpeg', description: 'Pearl-look beads and a small star charm make a graceful pair.' },
+					{ name: 'Hand Charm Design 24', price: '₹60', image: 'Hand Charms (24).jpeg', description: 'Blush and ivory beads meet a fine chain for a layered detail.' },
+					{ name: 'Hand Charm Design 25', price: '₹60', image: 'Hand Charms (25).jpeg', description: 'Colourful beads and a flower accent make this design stand out.' },
+					{ name: 'Hand Charm Design 26', price: '₹60', image: 'Hand Charms (26).jpeg', description: 'Pale beads and a dangling star create a light, dreamy look.' },
+					{ name: 'Hand Charm Design 27', price: '₹60', image: 'Hand Charms (27).jpeg', description: 'Ivory beads and a slim metallic chain make a delicate style.' },
+					{ name: 'Hand Charm Design 28', price: '₹60', image: 'Hand Charms (28).jpeg', description: 'Multicolour beads and a flower charm add a cheerful finish.' },
+					{ name: 'Hand Charm Design 29', price: '₹60', image: 'Hand Charms (29).jpeg', description: 'Rainbow beads and small floral accents brighten this bracelet.' },
+					{ name: 'Hand Charm Design 30', price: '₹60', image: 'Hand Charms (30).jpeg', description: 'Soft blush beads and dangling charms complete this pastel design.' }
 				]
 			}
 		};
@@ -807,6 +827,7 @@
 				price: itemPrice,
 				quantity,
 				image: currentImages[currentImageIndex] || product.image,
+				...(selectedVariant && selectedVariant.unitLabel ? { unitLabel: selectedVariant.unitLabel } : {}),
 				href: `${window.location.pathname.split('/').pop()}${window.location.search}${window.location.hash}`,
 				variantName: selectedVariant ? selectedVariant.name : '',
 				variantGroupName: selectedVariantGroup ? selectedVariantGroup.name : '',
@@ -846,7 +867,8 @@
 				return;
 			}
 			const unitPrice = getPriceAmount(selectedVariant ? selectedVariant.price : (selectedPosterSize ? selectedPosterSize.price : product.price));
-			quantitySummaryLabel.textContent = `Subtotal for ${quantity} ${quantity === 1 ? 'piece' : 'pieces'}`;
+			const unitLabel = selectedVariant && selectedVariant.unitLabel ? selectedVariant.unitLabel : 'piece';
+			quantitySummaryLabel.textContent = `Subtotal for ${quantity} ${quantity === 1 ? unitLabel : `${unitLabel}s`}`;
 			quantityTotal.textContent = `₹${(unitPrice * quantity).toLocaleString('en-IN')}`;
 		}
 		document.getElementById('quantity-decrease').addEventListener('click', () => {
@@ -902,7 +924,8 @@
 				? `${selectedPosterSize ? `${selectedPosterSize.name} - ` : ''}${selectedVariant.name}`
 				: product.name;
 			const subtotal = getPriceAmount(unitPrice) * quantity;
-			whatsappLink.href = `https://wa.me/917708564234?text=${encodeURIComponent(`Hi Vintoera, I would like to order ${quantity} ${quantity === 1 ? 'piece' : 'pieces'} of ${orderName}. Unit price: ${unitPrice}. Subtotal: ₹${subtotal}.`)}`;
+			const unitLabel = selectedVariant && selectedVariant.unitLabel ? selectedVariant.unitLabel : 'piece';
+			whatsappLink.href = `https://wa.me/917708564234?text=${encodeURIComponent(`Hi Vintoera, I would like to order ${quantity} ${quantity === 1 ? unitLabel : `${unitLabel}s`} of ${orderName}. Unit price: ${unitPrice} per ${unitLabel}. Subtotal: ₹${subtotal}.`)}`;
 		}
 
 		function renderVariantOptions(variants) {
@@ -948,7 +971,7 @@
 					document.getElementById('product-name').textContent = displayName;
 					document.getElementById('crumb-name').textContent = displayName;
 					document.title = `Vintoera | ${displayName}`;
-					document.getElementById('product-price').textContent = `${variant.price} per piece`;
+					document.getElementById('product-price').textContent = `${variant.price} per ${variant.unitLabel || 'piece'}`;
 					currentImages = variant.images || [variant.image];
 					currentImageIndex = 0;
 					showCurrentImage();
@@ -1124,7 +1147,8 @@
 				const optionName = document.createElement('span');
 				optionName.textContent = size.name;
 				const optionPrice = document.createElement('strong');
-				optionPrice.textContent = `20 designs · from ${size.price}`;
+				const startingPrice = Math.min(...size.posters.map((poster) => getPriceAmount(poster.price)));
+				optionPrice.textContent = `${size.posters.length} designs · from ₹${startingPrice.toLocaleString('en-IN')}`;
 				option.append(optionImage, optionName, optionPrice);
 				option.addEventListener('click', () => {
 					if (!restoringShoppingReturn && !restoringPosterHistory) {

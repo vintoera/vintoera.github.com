@@ -182,7 +182,7 @@
                 details.className = 'cart-item-details';
                 details.append(document.createTextNode(item.name));
                 const itemPrice = document.createElement('small');
-                itemPrice.textContent = `${item.price} · Qty ${itemQuantity(item)}`;
+                itemPrice.textContent = `${item.price} · Qty ${itemQuantity(item)}${item.unitLabel ? ` ${item.unitLabel}${itemQuantity(item) === 1 ? '' : 's'}` : ''}`;
                 details.appendChild(itemPrice);
                 const actions = document.createElement('div');
                 actions.className = 'saved-item-actions';
@@ -216,9 +216,9 @@
 
         function renderCart() {
             cartList.innerHTML = '';
-            const pieceCount = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const itemCount = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
             const total = cartItems.reduce((sum, item) => sum + priceAmount(item.price) * itemQuantity(item), 0);
-            document.getElementById('item-count').textContent = `${pieceCount} ${pieceCount === 1 ? 'piece' : 'pieces'}`;
+            document.getElementById('item-count').textContent = `${itemCount} ${itemCount === 1 ? 'item' : 'items'}`;
             document.getElementById('cart-total').textContent = `₹${total}`;
             document.getElementById('empty-cart').hidden = cartItems.length > 0;
             document.getElementById('checkout-submit').disabled = cartItems.length === 0;
@@ -233,7 +233,7 @@
                 details.className = 'cart-item-details';
                 details.append(document.createTextNode(item.name));
                 const unitPriceLabel = document.createElement('small');
-                unitPriceLabel.textContent = `Unit price: ₹${unitPrice}`;
+                unitPriceLabel.textContent = `Unit price: ₹${unitPrice}${item.unitLabel ? ` per ${item.unitLabel}` : ''}`;
                 details.appendChild(unitPriceLabel);
 
                 const totalLabel = document.createElement('strong');
@@ -324,7 +324,7 @@
                 `Mobile: ${customerMobile}`,
                 ...(customerEmail ? [`Email: ${customerEmail}`] : []),
                 `Delivery address: ${address}, ${city}, ${state} ${postalCode}`,
-                `Items: ${cartItems.map((item) => `${item.name} x${item.quantity || 1} (unit price ${item.price})`).join(', ')}`,
+                `Items: ${cartItems.map((item) => `${item.name} x${item.quantity || 1}${item.unitLabel ? ` ${item.unitLabel}${itemQuantity(item) === 1 ? '' : 's'}` : ''} (unit price ${item.price}${item.unitLabel ? ` per ${item.unitLabel}` : ''})`).join(', ')}`,
                 `Total: ₹${total}.`
             ].join('\n');
             event.currentTarget.action = `https://wa.me/917708564234?text=${encodeURIComponent(orderText)}`;
