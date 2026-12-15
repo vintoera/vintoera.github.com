@@ -198,8 +198,8 @@ h2 { max-width: 480px; margin-bottom: 0; font-family: var(--display-font); font-
 .quantity-subtotal { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 360px; margin: 0 0 18px; color: var(--muted); font-size: 13px; }
 .quantity-subtotal strong { color: var(--accent); font-size: 15px; font-weight: 600; }
 .rule { width: 100%; height: 1px; margin: 20px 0; background: var(--line); }
-.product-visual > #product-description { max-width: 640px; margin: 20px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
-.details-list { padding: 0; margin: 20px 0 24px; list-style: none; color: var(--muted); font-size: 12px; line-height: 2; }
+.product-visual > #product-description { max-width: 640px; margin: 20px 0 0; color: var(--ink); font-size: 15px; line-height: 1.7; }
+.details-list { padding: 0; margin: 20px 0 24px; list-style: none; color: var(--ink); font-size: 12px; line-height: 2; }
 .details-list li::before { content: '—'; margin-right: 10px; color: var(--accent); }
 .whatsapp-button { width: 100%; color: var(--paper); background: #2c5b45; border-color: #2c5b45; }
 .instagram-link { display: block; margin-top: 20px; color: var(--muted); font-size: 12px; text-align: center; }
