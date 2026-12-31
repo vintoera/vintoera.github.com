@@ -120,6 +120,17 @@
         const cartList = document.getElementById('cart-items');
         const priceAmount = (price) => Number(price.replace(/[^0-9.]/g, ''));
         const itemQuantity = (item) => item.quantity || 1;
+        const sameProductSelection = (first, second) =>
+            first.name === second.name
+            && first.price === second.price
+            && (first.colorName || '') === (second.colorName || '')
+            && (!first.variantImage || !second.variantImage || first.variantImage === second.variantImage);
+        function appendItemColor(details, item) {
+            if (!item.colorName) return;
+            const colorLabel = document.createElement('small');
+            colorLabel.textContent = `Color: ${item.colorName}`;
+            details.appendChild(colorLabel);
+        }
 
         function persistCart() {
             localStorage.setItem('vintoera-cart', JSON.stringify(cartItems));
@@ -133,7 +144,7 @@
             const index = sourceItems.indexOf(item);
             if (index === -1) return;
             sourceItems.splice(index, 1);
-            const existingItem = cartItems.find((cartItem) => cartItem.name === item.name && cartItem.price === item.price);
+            const existingItem = cartItems.find((cartItem) => sameProductSelection(cartItem, item));
             if (existingItem) {
                 existingItem.quantity = itemQuantity(existingItem) + itemQuantity(item);
                 if (!existingItem.image) existingItem.image = item.image || legacyItemImages[item.name];
@@ -181,6 +192,7 @@
                 const details = document.createElement('span');
                 details.className = 'cart-item-details';
                 details.append(document.createTextNode(item.name));
+                appendItemColor(details, item);
                 const itemPrice = document.createElement('small');
                 itemPrice.textContent = `${item.price} · Qty ${itemQuantity(item)}${item.unitLabel ? ` ${item.unitLabel}${itemQuantity(item) === 1 ? '' : 's'}` : ''}`;
                 details.appendChild(itemPrice);
@@ -232,6 +244,7 @@
                 const details = document.createElement('span');
                 details.className = 'cart-item-details';
                 details.append(document.createTextNode(item.name));
+                appendItemColor(details, item);
                 const unitPriceLabel = document.createElement('small');
                 unitPriceLabel.textContent = `Unit price: ₹${unitPrice}${item.unitLabel ? ` per ${item.unitLabel}` : ''}`;
                 details.appendChild(unitPriceLabel);
@@ -261,7 +274,7 @@
                 saveForLaterButton.textContent = 'Save for later';
                 saveForLaterButton.addEventListener('click', () => {
                     cartItems.splice(index, 1);
-                    const existingSavedItem = savedForLaterItems.find((savedItem) => savedItem.name === item.name && savedItem.price === item.price);
+                    const existingSavedItem = savedForLaterItems.find((savedItem) => sameProductSelection(savedItem, item));
                     if (existingSavedItem) existingSavedItem.quantity = itemQuantity(existingSavedItem) + quantity;
                     else savedForLaterItems.push(item);
                     persistCart();
@@ -324,7 +337,7 @@
                 `Mobile: ${customerMobile}`,
                 ...(customerEmail ? [`Email: ${customerEmail}`] : []),
                 `Delivery address: ${address}, ${city}, ${state} ${postalCode}`,
-                `Items: ${cartItems.map((item) => `${item.name} x${item.quantity || 1}${item.unitLabel ? ` ${item.unitLabel}${itemQuantity(item) === 1 ? '' : 's'}` : ''} (unit price ${item.price}${item.unitLabel ? ` per ${item.unitLabel}` : ''})`).join(', ')}`,
+                `Items: ${cartItems.map((item) => `${item.name}${item.colorName ? ` (color: ${item.colorName})` : ''} x${item.quantity || 1}${item.unitLabel ? ` ${item.unitLabel}${itemQuantity(item) === 1 ? '' : 's'}` : ''} (unit price ${item.price}${item.unitLabel ? ` per ${item.unitLabel}` : ''})`).join(', ')}`,
                 `Total: ₹${total}.`
             ].join('\n');
             event.currentTarget.action = `https://wa.me/917708564234?text=${encodeURIComponent(orderText)}`;

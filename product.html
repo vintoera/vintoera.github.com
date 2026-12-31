@@ -30,7 +30,11 @@
 		<a class="breadcrumb" href="index.html">Collection / <span id="crumb-name">Anti-Tarnish Chain</span></a>
 		<section class="product-detail">
 			<div class="product-visual">
-				<div class="detail-image"><img id="product-image" src="" alt=""><button class="wishlist-heart" id="wishlist-button" type="button" aria-label="Save this item to your wishlist" aria-pressed="false">♡</button><button class="previous-image" id="previous-image" type="button" aria-label="Show previous product image" hidden>‹</button><button class="next-image" id="next-image" type="button" aria-label="Show next product image" hidden>›</button></div>
+				<div class="detail-image"><img id="product-image" src="" alt=""><span class="image-counter" id="image-counter" aria-live="polite" aria-atomic="true" hidden></span><button class="wishlist-heart" id="wishlist-button" type="button" aria-label="Save this item to your wishlist" aria-pressed="false">♡</button><button class="previous-image" id="previous-image" type="button" aria-label="Show previous product image" hidden>‹</button><button class="next-image" id="next-image" type="button" aria-label="Show next product image" hidden>›</button></div>
+				<div class="color-picker" id="color-picker" hidden>
+					<p class="variant-label" id="color-label">Choose a colour</p>
+					<div class="color-options" id="color-options" role="group" aria-labelledby="color-label"></div>
+				</div>
 				<p id="product-description">A delicate everyday chain with a warm gold finish. Lightweight, versatile, and made to layer beautifully with the pieces you already love.</p>
 				<ul class="details-list" id="product-details"></ul>
 				<div class="product-image-actions">
@@ -787,6 +791,7 @@
 		const product = products[new URLSearchParams(window.location.search).get('product')] || products.chain;
 		const productImage = document.getElementById('product-image');
 		const productImagePanel = productImage.closest('.detail-image');
+		const imageCounter = document.getElementById('image-counter');
 		const posterSizePicker = document.getElementById('poster-size-picker');
 		const posterSizeOptions = document.getElementById('poster-size-options');
 		const posterSizeBackButton = document.getElementById('poster-size-back');
@@ -801,8 +806,12 @@
 		});
 		function showCurrentImage() {
 			productImage.src = currentImages[currentImageIndex];
-			previousImageButton.hidden = currentImages.length < 2;
-			nextImageButton.hidden = currentImages.length < 2;
+			const imageCount = currentImages.length;
+			imageCounter.hidden = imageCount < 2;
+			imageCounter.textContent = `${currentImageIndex + 1} / ${imageCount}`;
+			imageCounter.setAttribute('aria-label', `Image ${currentImageIndex + 1} of ${imageCount}`);
+			previousImageButton.hidden = imageCount < 2;
+			nextImageButton.hidden = imageCount < 2;
 		}
 		previousImageButton.addEventListener('click', () => {
 			currentImageIndex = (currentImageIndex - 1 + currentImages.length) % currentImages.length;
@@ -831,6 +840,8 @@
 		document.getElementById('product-image').alt = product.name;
 		const variantPicker = document.getElementById('model-variants');
 		const variantOptions = document.getElementById('variant-options');
+		const colorPicker = document.getElementById('color-picker');
+		const colorOptions = document.getElementById('color-options');
 		const variantSortControl = document.getElementById('variant-sort-control');
 		const variantSort = document.getElementById('variant-sort');
 		const whatsappLink = document.getElementById('whatsapp-link');
@@ -843,6 +854,40 @@
 		const getCartPieces = (items) => items.reduce((sum, item) => sum + (item.quantity || 1), 0);
 		productCartCount.textContent = getCartPieces(JSON.parse(localStorage.getItem('vintoera-cart') || '[]'));
 		let selectedVariant = null;
+		let selectedColorOption = null;
+		const requestedColorNameInUrl = new URLSearchParams(window.location.search).get('color');
+		let applyRequestedColorFromUrl = Boolean(requestedColorNameInUrl);
+		const hairColorOptionsByImage = {
+			'Flower Hair Claw Clips 01.jpeg': [['Pink', 0], ['Green', 1], ['Purple', 2], ['Coral', 3], ['Ivory', 4]],
+			'Hair Accessory Design 05 Image 01.jpeg': [['Champagne', 0], ['Gold and bronze', 1, 2], ['Black', 3], ['Rose gold', 4], ['Silver', 5], ['Brown', 6]],
+			'Hair Accessory Design 06 Image 01.jpeg': [['Dark brown', 0], ['Pink', 1], ['Peach', 2], ['Red', 3], ['Cream', 4], ['Blue', 5]],
+			'Hair Accessory Design 07 Image 01.jpeg': [['Blue', 0], ['Ivory', 1], ['Black', 2], ['Blush', 3], ['Brown', 4]],
+			'Hair Accessory Design 08 Image 01.jpeg': [['Blue', 0], ['Yellow', 1], ['Pink', 2], ['Green', 3], ['Ivory', 4], ['Blue and lavender', 5], ['Gray and black', 6], ['Rose pink', 7], ['Peach', 8]],
+			'Hair Accessory Design 11 Image 01.jpeg': [['Pink', 0], ['Brown', 1], ['Silver gray', 2]],
+			'Hair Accessory Design 14 Image 01.jpeg': [['Taupe', 0], ['Navy', 1], ['Burgundy', 2]],
+			'Hair Accessory Design 15 Image 01.jpeg': [['Caramel', 0], ['Cream', 1], ['Light gray', 2], ['Taupe', 3]],
+			'Hair Accessory Design 16 Image 01.jpeg': [['Beige floral', 0], ['Mauve', 1], ['Brown print', 2]],
+			'Hair Accessory Studded Scrunchies 01.jpeg': [['Sage green', 0], ['Mauve', 1], ['Rust', 2], ['Taupe', 3]],
+			'Hair Accessory Satin Scrunchies 01.jpeg': [['Mustard', 0], ['Blush', 1], ['Brown', 2], ['Beige', 3], ['Cream', 4], ['Lavender', 5], ['Red', 6]],
+			'Hair Accessory Two-Tone Flower Clips 01.jpeg': [['Purple', 0], ['Orange', 1], ['Pink', 2], ['Yellow', 3], ['Purple and cream', 4], ['Teal', 5], ['Bright orange', 6], ['Rust', 7]],
+			'Hair Accessory Fluffy Pastel Clips 01.jpeg': [['Mint and pink', 0], ['Peach and pink', 1], ['Rainbow', 2], ['Cream', 3]],
+			'Hair Accessory Matte Daisy Clips 01.jpeg': [['Dark brown', 0], ['Gray', 1], ['Blue gray', 2], ['Navy', 3], ['Sage green', 4], ['Dusty rose', 5], ['Brown', 6], ['Lilac', 7], ['Butter yellow', 8], ['Ivory', 9], ['Sage daisy', 10], ['Black daisy', 11]],
+			'Hair Accessory Striped Flower Clips 01.jpeg': [['Purple', 0], ['Pink', 1], ['Green', 2]],
+			'Hair Accessory Checked Ribbon Bows 01.jpeg': [['Black and white', 0, 2], ['Green plaid', 1], ['Mauve plaid', 3]],
+			'Hair Accessory Pastel Marble Scrunchies 01.jpeg': [['Teal', 0], ['Lavender', 1], ['Taupe', 2]],
+			'Hair Accessory Neutral Clips 01.jpeg': [['Tortoiseshell tones', 0], ['Black', 1]],
+			'Hair Accessory Gold Silver Flower Clips 01.jpeg': [['Gold', 0], ['Silver', 1]]
+		};
+		function getVariantColorOptions(variant) {
+			if (product.name !== 'Hair Accessories') return [];
+			const images = variant.images || [variant.image];
+			return (hairColorOptionsByImage[images[0]] || [])
+				.map(([name, ...imageIndexes]) => ({
+					name,
+					images: imageIndexes.map((imageIndex) => images[imageIndex]).filter(Boolean)
+				}))
+				.filter((colorOption) => colorOption.images.length > 0);
+		}
 		let currentVariantOptions = [];
 		let selectedPosterSize = null;
 		let selectedVariantGroup = null;
@@ -862,6 +907,10 @@
 			else shareUrl.searchParams.delete('group');
 			if (selectedVariant) shareUrl.searchParams.set('variant', selectedVariant.name);
 			else shareUrl.searchParams.delete('variant');
+			if (selectedVariant) shareUrl.searchParams.set('variantImage', selectedVariant.image || (selectedVariant.images && selectedVariant.images[0]) || '');
+			else shareUrl.searchParams.delete('variantImage');
+			if (selectedColorOption) shareUrl.searchParams.set('color', selectedColorOption.name);
+			else shareUrl.searchParams.delete('color');
 
 			shareStatus.hidden = true;
 			try {
@@ -890,6 +939,12 @@
 			const items = JSON.parse(localStorage.getItem('vintoera-wishlist') || '[]');
 			return Array.isArray(items) ? items : [];
 		}
+		function sameProductSelection(first, second) {
+			return first.name === second.name
+				&& first.price === second.price
+				&& (first.colorName || '') === (second.colorName || '')
+				&& (!first.variantImage || !second.variantImage || first.variantImage === second.variantImage);
+		}
 		function getSelectedProductItem() {
 			const itemName = selectedVariant
 				? `${selectedPosterSize ? `${selectedPosterSize.name} - ` : ''}${selectedVariant.name}`
@@ -900,6 +955,8 @@
 				price: itemPrice,
 				quantity,
 				image: currentImages[currentImageIndex] || product.image,
+				colorName: selectedColorOption ? selectedColorOption.name : '',
+				variantImage: selectedVariant ? (selectedVariant.image || (selectedVariant.images && selectedVariant.images[0]) || '') : '',
 				...(selectedVariant && selectedVariant.unitLabel ? { unitLabel: selectedVariant.unitLabel } : {}),
 				href: `${window.location.pathname.split('/').pop()}${window.location.search}${window.location.hash}`,
 				variantName: selectedVariant ? selectedVariant.name : '',
@@ -910,10 +967,11 @@
 		function updateWishlistButton() {
 			const selectionUnavailable = product.comingSoon
 				|| (product.posterSizes && (!selectedPosterSize || !selectedVariant))
-				|| (product.variantGroups && !selectedVariant);
+				|| (product.variantGroups && !selectedVariant)
+				|| (selectedVariant && getVariantColorOptions(selectedVariant).length > 0 && !selectedColorOption);
 			const currentItem = getSelectedProductItem();
 			const wishlist = getWishlistItems();
-			const isSaved = wishlist.some((item) => item.name === currentItem.name && item.price === currentItem.price);
+			const isSaved = wishlist.some((item) => sameProductSelection(item, currentItem));
 			wishlistButton.disabled = Boolean(selectionUnavailable);
 			wishlistButton.textContent = isSaved ? '♥' : '♡';
 			wishlistButton.setAttribute('aria-label', isSaved ? 'Remove this item from your wishlist' : 'Save this item to your wishlist');
@@ -924,7 +982,7 @@
 			if (wishlistButton.disabled) return;
 			const wishlist = getWishlistItems();
 			const currentItem = getSelectedProductItem();
-			const existingIndex = wishlist.findIndex((item) => item.name === currentItem.name && item.price === currentItem.price);
+			const existingIndex = wishlist.findIndex((item) => sameProductSelection(item, currentItem));
 			if (existingIndex >= 0) {
 				wishlist.splice(existingIndex, 1);
 			} else {
@@ -960,8 +1018,10 @@
 			sessionStorage.setItem('vintoera-shopping-return', JSON.stringify({
 				href: `${window.location.pathname.split('/').pop()}${window.location.search}${window.location.hash}`,
 				variantName: selectedVariant ? selectedVariant.name : '',
+				variantImage: selectedVariant ? (selectedVariant.image || (selectedVariant.images && selectedVariant.images[0]) || '') : '',
 				variantGroupName: selectedVariantGroup ? selectedVariantGroup.name : '',
 				posterSizeName: selectedPosterSize ? selectedPosterSize.name : '',
+				colorName: selectedColorOption ? selectedColorOption.name : '',
 				scrollY: window.scrollY
 			}));
 		}
@@ -973,7 +1033,7 @@
 			if (addToCartButton.disabled) return;
 			const cartItems = JSON.parse(localStorage.getItem('vintoera-cart') || '[]');
 			const currentItem = getSelectedProductItem();
-			const existingItem = cartItems.find((item) => item.name === currentItem.name && item.price === currentItem.price);
+			const existingItem = cartItems.find((item) => sameProductSelection(item, currentItem));
 			if (existingItem) existingItem.quantity = (existingItem.quantity || 1) + quantity;
 			else cartItems.push(currentItem);
 			if (existingItem && !existingItem.image) existingItem.image = currentItem.image;
@@ -986,7 +1046,8 @@
 		function updateOrderLink() {
 			if (product.comingSoon
 				|| (product.posterSizes && (!selectedPosterSize || !selectedVariant))
-				|| (product.variantGroups && !selectedVariant)) {
+				|| (product.variantGroups && !selectedVariant)
+				|| (selectedVariant && getVariantColorOptions(selectedVariant).length > 0 && !selectedColorOption)) {
 				whatsappLink.href = '#';
 				whatsappLink.setAttribute('aria-disabled', 'true');
 				return;
@@ -998,7 +1059,65 @@
 				: product.name;
 			const subtotal = getPriceAmount(unitPrice) * quantity;
 			const unitLabel = selectedVariant && selectedVariant.unitLabel ? selectedVariant.unitLabel : 'piece';
-			whatsappLink.href = `https://wa.me/917708564234?text=${encodeURIComponent(`Hi Vintoera, I would like to order ${quantity} ${quantity === 1 ? unitLabel : `${unitLabel}s`} of ${orderName}. Unit price: ${unitPrice} per ${unitLabel}. Subtotal: ₹${subtotal}.`)}`;
+			const colorDescription = selectedColorOption ? ` Color: ${selectedColorOption.name}.` : '';
+			whatsappLink.href = `https://wa.me/917708564234?text=${encodeURIComponent(`Hi Vintoera, I would like to order ${quantity} ${quantity === 1 ? unitLabel : `${unitLabel}s`} of ${orderName}.${colorDescription} Unit price: ${unitPrice} per ${unitLabel}. Subtotal: ₹${subtotal}.`)}`;
+		}
+
+		function renderColorOptions(variant) {
+			selectedColorOption = null;
+			const options = getVariantColorOptions(variant);
+			const requestedColor = applyRequestedColorFromUrl ? requestedColorNameInUrl : '';
+			applyRequestedColorFromUrl = false;
+			colorOptions.replaceChildren();
+			colorPicker.hidden = options.length === 0;
+			currentImages = variant.images || [variant.image];
+			currentImageIndex = 0;
+			if (!options.length) {
+				showCurrentImage();
+				return;
+			}
+			options.forEach((colorOption) => {
+				const option = document.createElement('button');
+				option.className = 'color-option';
+				option.type = 'button';
+				option.dataset.colorName = colorOption.name;
+				option.setAttribute('aria-pressed', 'false');
+				option.setAttribute('aria-label', `Choose ${colorOption.name}`);
+				const optionImage = document.createElement('img');
+				optionImage.src = colorOption.images[0];
+				optionImage.alt = '';
+				optionImage.addEventListener('error', () => {
+					optionImage.onerror = null;
+					optionImage.src = product.image;
+				});
+				const optionName = document.createElement('span');
+				optionName.textContent = colorOption.name;
+				option.append(optionImage, optionName);
+				option.addEventListener('click', () => {
+					selectedColorOption = colorOption;
+					currentImages = colorOption.images;
+					currentImageIndex = 0;
+					showCurrentImage();
+					productImage.alt = `${selectedVariant.name}, ${colorOption.name}`;
+					const imageBounds = productImagePanel.getBoundingClientRect();
+					if (imageBounds.top < 0 || imageBounds.bottom > window.innerHeight) {
+						productImagePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+					}
+					addToCartButton.disabled = Boolean(selectedVariant.comingSoon);
+					colorOptions.querySelectorAll('.color-option').forEach((item) => {
+						const isSelected = item === option;
+						item.classList.toggle('selected', isSelected);
+						item.setAttribute('aria-pressed', String(isSelected));
+					});
+					updateOrderLink();
+					updateWishlistButton();
+				});
+				colorOptions.appendChild(option);
+			});
+			showCurrentImage();
+			const requestedColorOption = [...colorOptions.querySelectorAll('.color-option')]
+				.find((option) => option.dataset.colorName.toLowerCase() === (requestedColor || '').toLowerCase());
+			if (requestedColorOption) requestedColorOption.click();
 		}
 
 		function renderVariantOptions(variants) {
@@ -1023,6 +1142,7 @@
 				const option = document.createElement('button');
 				option.className = 'variant-option';
 				option.type = 'button';
+				option.dataset.variantImage = variant.image || (variant.images && variant.images[0]) || '';
 				if (selectedVariant === variant) option.classList.add('selected');
 				const optionImage = document.createElement('img');
 				optionImage.className = 'variant-thumb';
@@ -1045,10 +1165,8 @@
 					document.getElementById('crumb-name').textContent = displayName;
 					document.title = `Vintoera | ${displayName}`;
 					document.getElementById('product-price').textContent = `${variant.price} per ${variant.unitLabel || 'piece'}`;
-					currentImages = variant.images || [variant.image];
-					currentImageIndex = 0;
-					showCurrentImage();
-					productImage.alt = displayName;
+					renderColorOptions(variant);
+					productImage.alt = selectedColorOption ? `${displayName}, ${selectedColorOption.name}` : displayName;
 					const imageBounds = productImagePanel.getBoundingClientRect();
 					if (!restoringShoppingReturn && (imageBounds.top < 0 || imageBounds.bottom > window.innerHeight)) {
 						productImagePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1057,7 +1175,7 @@
 					renderProductDetails(variant.details || product.details);
 					variantOptions.querySelectorAll('.variant-option').forEach((item) => item.classList.remove('selected'));
 					option.classList.add('selected');
-					addToCartButton.disabled = false;
+					addToCartButton.disabled = Boolean(variant.comingSoon || (getVariantColorOptions(variant).length > 0 && !selectedColorOption));
 					updateQuantitySummary();
 					updateOrderLink();
 					updateWishlistButton();
@@ -1094,6 +1212,8 @@
 
 		function showVariantGroup(group) {
 			selectedVariant = null;
+			selectedColorOption = null;
+			colorPicker.hidden = true;
 			selectedVariantGroup = group;
 			variantPicker.hidden = false;
 			variantPicker.querySelector('.variant-label').textContent = `Choose a design · ${group.name}`;
@@ -1128,6 +1248,8 @@
 
 		function showVariantGroups() {
 			selectedVariant = null;
+			selectedColorOption = null;
+			colorPicker.hidden = true;
 			selectedVariantGroup = null;
 			variantPicker.hidden = false;
 			variantPicker.querySelector('.variant-label').textContent = 'Choose an earring category';
@@ -1162,6 +1284,8 @@
 			function showPosterSize(size) {
 				selectedPosterSize = size;
 				selectedVariant = null;
+				selectedColorOption = null;
+				colorPicker.hidden = true;
 				posterSizePicker.hidden = true;
 				variantPicker.hidden = false;
 				posterSizeBackButton.hidden = false;
@@ -1190,6 +1314,8 @@
 			function showPosterSizes() {
 				selectedPosterSize = null;
 				selectedVariant = null;
+				selectedColorOption = null;
+				colorPicker.hidden = true;
 				posterSizePicker.hidden = false;
 				variantPicker.hidden = true;
 				posterSizeBackButton.hidden = true;
@@ -1277,9 +1403,12 @@
 				quantityTotal.textContent = '—';
 				updateOrderLink();
 			} else {
-				const requestedVariant = new URLSearchParams(window.location.search).get('variant');
+				const searchParams = new URLSearchParams(window.location.search);
+				const requestedVariant = searchParams.get('variant');
+				const requestedVariantImage = searchParams.get('variantImage');
 				const initialVariantOption = [...variantOptions.querySelectorAll('.variant-option')]
-					.find((option) => option.querySelector('span').textContent.toLowerCase() === (requestedVariant || '').toLowerCase())
+					.find((option) => option.querySelector('span').textContent.toLowerCase() === (requestedVariant || '').toLowerCase()
+						&& (!requestedVariantImage || option.dataset.variantImage === requestedVariantImage))
 					|| variantOptions.querySelector('.variant-option');
 				initialVariantOption.click();
 			}
@@ -1310,10 +1439,16 @@
 				}
 				if (shoppingReturn.variantName) {
 					const variantOption = [...variantOptions.querySelectorAll('.variant-option')]
-						.find((option) => option.querySelector('span').textContent === shoppingReturn.variantName);
+						.find((option) => option.querySelector('span').textContent === shoppingReturn.variantName
+							&& (!shoppingReturn.variantImage || option.dataset.variantImage === shoppingReturn.variantImage));
 					if (variantOption) {
 						variantOption.click();
 					}
+				}
+				if (shoppingReturn.colorName) {
+					const colorOption = [...colorOptions.querySelectorAll('.color-option')]
+						.find((option) => option.dataset.colorName === shoppingReturn.colorName);
+					if (colorOption) colorOption.click();
 				}
 				restoringShoppingReturn = false;
 				sessionStorage.removeItem('vintoera-shopping-return');

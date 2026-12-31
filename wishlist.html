@@ -46,6 +46,11 @@
         let wishlistItems = readItems('vintoera-wishlist');
         const cartItems = readItems('vintoera-cart');
         const itemQuantity = (item) => item.quantity || 1;
+        const sameProductSelection = (first, second) =>
+            first.name === second.name
+            && first.price === second.price
+            && (first.colorName || '') === (second.colorName || '')
+            && (!first.variantImage || !second.variantImage || first.variantImage === second.variantImage);
         const legacyItemImages = {
             'Huracan': 'car-frame-huracan.jpg',
             'Keychain 04': 'Keychain front image 2.jpg',
@@ -83,12 +88,19 @@
                         sessionStorage.setItem('vintoera-shopping-return', JSON.stringify({
                             href: item.href,
                             variantName: item.variantName || '',
+                            variantImage: item.variantImage || '',
                             variantGroupName: item.variantGroupName || '',
                             posterSizeName: item.posterSizeName || '',
+                            colorName: item.colorName || '',
                             scrollY: 0
                         }));
                     }
                 });
+                if (item.colorName) {
+                    const colorLabel = document.createElement('small');
+                    colorLabel.textContent = `Color: ${item.colorName}`;
+                    details.appendChild(colorLabel);
+                }
                 const price = document.createElement('small');
                 price.textContent = `${item.price} · Qty ${itemQuantity(item)}`;
                 details.appendChild(price);
@@ -102,7 +114,7 @@
                 moveButton.title = 'Move to cart';
                 moveButton.addEventListener('click', () => {
                     const [wishlistItem] = wishlistItems.splice(index, 1);
-                    const existingItem = cartItems.find((cartItem) => cartItem.name === wishlistItem.name && cartItem.price === wishlistItem.price);
+                    const existingItem = cartItems.find((cartItem) => sameProductSelection(cartItem, wishlistItem));
                     if (existingItem) existingItem.quantity = itemQuantity(existingItem) + itemQuantity(wishlistItem);
                     else cartItems.push(wishlistItem);
                     if (existingItem && !existingItem.image) existingItem.image = wishlistItem.image;
